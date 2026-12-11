@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="theme-color" content="#121916"/>
-<title>THE GIFT PLAN · 內部工作人員試玩演練沙盒（V8.0 手機優先版）</title>
+<title>THE GIFT PLAN · 內部工作人員試玩演練沙盒（V8.1 手機優先版）</title>
 <link rel="icon" type="image/svg+xml" href="favicons/03_host/favicon-host.svg"/>
 <link rel="icon" type="image/png" sizes="32x32" href="favicons/03_host/favicon-host-32.png"/>
 <link rel="shortcut icon" href="favicons/03_host/favicon-host.ico"/>
@@ -425,7 +425,7 @@ html{scroll-behavior:auto}body{font-size:15px;padding-bottom:calc(72px + env(saf
   <div class="topbar-in">
     <div class="brand-wrap">
       <div class="brand">THE GIFT PLAN</div>
-      <span class="badge-staff">工作人員演練沙盒 · V8.0</span>
+      <span class="badge-staff">工作人員演練沙盒 · V8.1</span>
     </div>
     <div class="top-tools">
       <button id="btnGodMode" type="button" title="切換是否顯示秘密答案、價格與手牌">盲測視角：遮蔽</button>
@@ -475,7 +475,7 @@ html{scroll-behavior:auto}body{font-size:15px;padding-bottom:calc(72px + env(saf
 <!-- SCENARIO PRESETS MODAL -->
 <dialog class="qa-dialog" id="scenarioDialog">
   <div class="dlg-head">
-    <h3>🧪 V8.0 極端情境與邊界條件快速演練</h3>
+    <h3>🧪 V8.1 極端情境與邊界條件快速演練</h3>
     <button id="closeScenarioDlg" type="button">關閉</button>
   </div>
   <div class="dlg-body">
@@ -487,11 +487,11 @@ html{scroll-behavior:auto}body{font-size:15px;padding-bottom:calc(72px + env(saf
 <!-- 100-GAME MONTE CARLO STRESS TEST MODAL -->
 <dialog class="qa-dialog" id="stressDialog">
   <div class="dlg-head">
-    <h3>⚡ V8.0 規則引擎壓力測試（自動模擬完整對局）</h3>
+    <h3>⚡ V8.1 規則引擎壓力測試（自動模擬完整對局）</h3>
     <button id="closeStressDlg" type="button">關閉</button>
   </div>
   <div class="dlg-body">
-    <p style="margin-top:0">依 V8.0 核心分配與代幣規則自動模擬完整對局（含天堂戰 11 輪、結算、地獄戰 10 輪、連鎖防火牆、第 20 條清算、終局狙擊與第 26 條防自拿），檢查禮物守恆、牌組完整、代幣與終局分配等不變量；不代表覆蓋所有操作情境。</p>
+    <p style="margin-top:0">依 V8.1 核心分配與代幣規則自動模擬完整對局（含天堂戰 11 輪、結算、地獄戰 10 輪、連鎖防火牆、第 20 條清算、終局狙擊與第 26 條防自拿），檢查禮物守恆、牌組完整、代幣與終局分配等不變量；不代表覆蓋所有操作情境。</p>
     <div class="btn-row">
       <button class="primary" id="runStress100" type="button">跑 100 局壓力測試</button>
       <button class="gold" id="runStress500" type="button">跑 500 局深度壓力測試</button>
@@ -582,6 +582,8 @@ function createFreshState(customPlayers){
     heavenPool: [],
     m1SettleCurrent: null,
     m1SettleTied: [],
+    m1SettleDone: [],
+    m1SettleWants: [],
 
     m2Round: 1,
     m2Phase: 'pick_presenter',
@@ -974,65 +976,56 @@ function confirmM1Assign(chosenOwnerId){
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+function m1SettleTop(st=state){
+  const remaining=st.players.filter(p=>!st.m1SettleDone.includes(p.id));
+  const max=Math.max(...remaining.map(p=>p.tokens));return remaining.filter(p=>p.tokens===max);
+}
+function m1Legal(st,p){return st.heavenPool.filter(g=>g!==p.id);}
+function m1Mark(st,p){if(!st.m1SettleDone.includes(p.id))st.m1SettleDone.push(p.id);}
 function prepareM1SettleNext(){
-  const unheld = state.players.filter(p => p.heldHeaven === null);
-  if(unheld.length === 0){
-    addLog('天堂戰結算完成', '11 位玩家皆已持有一份他人天堂好禮，準備進入 MATCH 02 地獄大逃殺！');
-    enterMatch2();
-    return;
+  let top=m1SettleTop();
+  while(top.length){
+    const skip=top.filter(p=>p.heldHeaven!==null&&!m1Legal(state,p).length);
+    if(!skip.length)break;
+    for(const p of skip){m1Mark(state,p);addLog('M1 結算',`${p.name} 無合法待領好禮，強制保留原禮。`);}
+    top=m1SettleTop();
   }
-  const maxT = Math.max(...unheld.map(p => p.tokens));
-  const top = unheld.filter(p => p.tokens === maxT);
-  if(top.length > 1){
-    state.m1SettleTied = top.map(p => p.id);
-    state.m1SettleCurrent = null;
-    state.m1Phase = 'm1_settle_rps';
-  } else {
-    state.m1SettleCurrent = top[0].id;
-    state.m1SettleTied = [];
-    state.m1Phase = 'm1_settle';
+  if(!top.length){
+    if(state.heavenPool.length||state.players.some(p=>p.heldHeaven===null||p.heldHeaven===p.id)||new Set(state.players.map(p=>p.heldHeaven)).size!==11){alert('天堂禮物帳異常，請核對');return;}
+    addLog('天堂戰結算完成','11 位玩家皆已持有一份他人天堂好禮，準備進入 MATCH 02 地獄大逃殺！');enterMatch2();return;
   }
+  state.m1SettleTied=top.map(p=>p.id);state.m1SettleCurrent=null;
+  if(top.length>1&&top.some(p=>p.heldHeaven!==null&&!state.m1SettleWants.includes(p.id))){state.m1Phase='m1_settle_intent';return;}
+  if(top.length>1){state.m1Phase='m1_settle_rps';return;}
+  state.m1SettleCurrent=top[0].id;state.m1SettleTied=[];state.m1Phase='m1_settle';
 }
-
+function declareM1Settle(pid,want){
+  if(state.m1Phase!=='m1_settle_intent'||!state.m1SettleTied.includes(pid)||state.players[pid].heldHeaven===null||state.m1SettleWants.includes(pid)||!m1Legal(state,state.players[pid]).length)return;
+  pushSnapshot();const p=state.players[pid];if(want){state.m1SettleWants.push(pid);addLog('M1 結算表態',`${p.name} 參加換禮排序。`);}else{m1Mark(state,p);addLog('M1 結算表態',`${p.name} 保留原禮，退出猜拳。`);}prepareM1SettleNext();renderAll();
+}
 function pickM1SettleRps(pid){
-  pushSnapshot();
-  state.m1SettleCurrent = pid;
-  state.m1Phase = 'm1_settle';
-  addLog('M1 結算猜拳', `同代幣猜拳由 ${state.players[pid].name} 優先挑選待領區好禮（第 9 條）。`);
-  renderAll();
+  if(state.m1Phase!=='m1_settle_rps'||!state.m1SettleTied.includes(pid))return;
+  pushSnapshot();state.m1SettleCurrent=pid;state.m1Phase='m1_settle';
+  addLog('M1 結算猜拳',`同代幣猜拳由 ${state.players[pid].name} 優先選禮（第 9 條）。`);renderAll();
 }
-
+function confirmM1SettleKeep(){
+  const p=state.players[state.m1SettleCurrent];if(state.m1Phase!=='m1_settle'||!p||p.heldHeaven===null)return;
+  pushSnapshot();m1Mark(state,p);addLog('M1 結算',`${p.name} 保留原禮。`);prepareM1SettleNext();renderAll();
+}
 function confirmM1SettlePick(chosenOwnerId){
-  pushSnapshot();
-  const p = state.players[state.m1SettleCurrent];
-  if(chosenOwnerId === p.id){
-    alert('違反第 9 條：不得選擇自己的好禮！');
-    return;
-  }
-  const idx = state.heavenPool.indexOf(chosenOwnerId);
-  state.heavenPool.splice(idx, 1);
-  p.heldHeaven = chosenOwnerId;
-  addLog('M1 結算', `${p.name} 從待領區帶走 [${state.players[chosenOwnerId].name} 的好禮]。`);
-  prepareM1SettleNext();
-  renderAll();
+  const p=state.players[state.m1SettleCurrent];if(state.m1Phase!=='m1_settle'||!p||!m1Legal(state,p).includes(chosenOwnerId))return;
+  pushSnapshot();const old=p.heldHeaven;state.heavenPool.splice(state.heavenPool.indexOf(chosenOwnerId),1);p.heldHeaven=chosenOwnerId;
+  if(old!==null)state.heavenPool.push(old);m1Mark(state,p);
+  addLog('M1 結算',`${p.name} ${old!==null?'換取':'領取'} [${state.players[chosenOwnerId].name} 的好禮]${old!==null?'，原禮放回待領區。':'。'}`);prepareM1SettleNext();renderAll();
 }
-
-function rule9Partners(st = state){
-  const held = st.players.filter(p => p.heldHeaven !== null);
-  const min = Math.min(...held.map(p=>p.tokens));
-  return held.filter(p=>p.tokens===min);
+function rule9Partners(st=state){
+  const s=st.m1SettleCurrent;const held=st.players.filter(p=>p.id!==s&&p.heldHeaven!==null&&p.heldHeaven!==s&&p.heldHeaven!==p.id);
+  const min=Math.min(...held.map(p=>p.tokens));return held.filter(p=>p.tokens===min);
 }
 function confirmM1SettleForcedSwap(partnerId){
-  if(!rule9Partners().some(p=>p.id===partnerId)) return;
-  pushSnapshot();
-  const p = state.players[state.m1SettleCurrent];
-  const partner = state.players[partnerId];
-  const ownGift = state.heavenPool.pop();
-  p.heldHeaven = partner.heldHeaven;
-  partner.heldHeaven = ownGift;
-  addLog('M1 結算防自拿', `⚠️ 觸發第 9 條強制交換：${p.name} 僅剩自己禮物，與最低代幣合法持禮者 ${partner.name} 交換完成！`, 'warn');
-  prepareM1SettleNext();
-  renderAll();
+  const p=state.players[state.m1SettleCurrent];if(state.m1Phase!=='m1_settle'||!p||p.heldHeaven!==null||state.heavenPool.length!==1||state.heavenPool[0]!==p.id||!rule9Partners().some(p=>p.id===partnerId))return;
+  pushSnapshot();const partner=state.players[partnerId];const ownGift=state.heavenPool.pop();p.heldHeaven=partner.heldHeaven;partner.heldHeaven=ownGift;m1Mark(state,p);
+  addLog('M1 結算防自拿',`觸發第 9 條強制交換：${p.name} 與最低代幣合法持禮者 ${partner.name} 交換完成！`,'warn');prepareM1SettleNext();renderAll();
 }
 
 
@@ -1547,6 +1540,7 @@ function loadScenario(id){
     state.players[10].heldHeaven = null;
     state.players[10].tokens = 2;
     state.heavenPool = [10];
+    state.m1SettleDone = Array.from({length:10},(_,i)=>i);
     state.m1SettleCurrent = 10;
     state.m1Phase = 'm1_settle';
     addLog('載入情境', '已載入【天堂戰結算：最後一人只剩自己禮物】，演練第 9 條最低代幣者強制交換！', 'warn');
@@ -1712,23 +1706,17 @@ function runStressSimulation(numGames){
       if(chk.errors.length){ stats.invariantErrors++; if(stats.errorSamples.length < 5) stats.errorSamples.push(`G${g+1} M1 R${r}: ${chk.errors[0]}`); }
     }
 
-    while(true){
-      const unheld = st.players.filter(p => p.heldHeaven === null);
-      if(!unheld.length) break;
-      const maxT = Math.max(...unheld.map(p => p.tokens));
-      const p = pickRand(unheld.filter(x => x.tokens === maxT));
-      const opts = st.heavenPool.filter(oid => oid !== p.id);
-      if(opts.length){
-        const chosen = pickRand(opts);
-        st.heavenPool.splice(st.heavenPool.indexOf(chosen), 1);
-        p.heldHeaven = chosen;
-      } else {
-        stats.m1Rule9ForcedSwap++;
-        const own = st.heavenPool.pop();
-        const partner = pickRand(rule9Partners(st));
-        p.heldHeaven = partner.heldHeaven;
-        partner.heldHeaven = own;
-      }
+    while(m1SettleTop(st).length){
+      const top=m1SettleTop(st);
+      for(const p of top.filter(p=>p.heldHeaven!==null&&!m1Legal(st,p).length))m1Mark(st,p);
+      const active=m1SettleTop(st);if(!active.length)break;
+      if(active.some(p=>p.heldHeaven!==null&&!m1Legal(st,p).length))continue;
+      if(active.length>1){for(const p of active.filter(p=>p.heldHeaven!==null&&!st.m1SettleWants.includes(p.id))){if(Math.random()<.5)m1Mark(st,p);else st.m1SettleWants.push(p.id);}if(active.some(p=>st.m1SettleDone.includes(p.id)))continue;}
+      const p=pickRand(active),opts=m1Legal(st,p);st.m1SettleCurrent=p.id;
+      if(p.heldHeaven!==null&&(!opts.length||Math.random()<.25)){m1Mark(st,p);continue;}
+      if(opts.length){const chosen=pickRand(opts),old=p.heldHeaven;st.heavenPool.splice(st.heavenPool.indexOf(chosen),1);p.heldHeaven=chosen;if(old!==null)st.heavenPool.push(old);}
+      else{stats.m1Rule9ForcedSwap++;const partner=pickRand(rule9Partners(st));if(!partner||st.heavenPool.length!==1||st.heavenPool[0]!==p.id)throw Error('第 9 條結算無合法交換');p.heldHeaven=partner.heldHeaven;partner.heldHeaven=st.heavenPool.pop();}
+      m1Mark(st,p);const audit=runInvariantAudit(st);if(audit.errors.length){stats.invariantErrors++;if(stats.errorSamples.length<5)stats.errorSamples.push(`G${g+1} 天堂結算: ${audit.errors[0]}`);}
     }
 
     st.stage = 'm2';
@@ -1931,7 +1919,7 @@ function renderSidebar(){
   const { errors, warnings } = runInvariantAudit();
   $('sideAudit').innerHTML = `
     <div class="callout ${errors.length?'err':'ok'}">
-      <strong>${errors.length ? `發現 ${errors.length} 項異常` : '所有 V8.0 不變量驗證通過 ✓'}</strong>
+      <strong>${errors.length ? `發現 ${errors.length} 項異常` : '所有 V8.1 不變量驗證通過 ✓'}</strong>
       ${errors.length ? '<ul>' + errors.map(e => `<li>${e}</li>`).join('') + '</ul>' : '<div class="tiny" style="margin-top:4px">• 天堂 11 份好禮守恆且無人自拿<br>• 地獄 11 份壞禮守恆<br>• 每人 1–11 數字牌無遺漏或重複<br>• 所有代幣 ≥ 0</div>'}
     </div>
     ${warnings.length ? `<div class="callout warn"><strong>進行中例外追蹤</strong><ul>${warnings.map(w=>`<li>${w}</li>`).join('')}</ul></div>` : ''}
@@ -2212,6 +2200,10 @@ function renderMatch1(){
       </div>`;
   }
 
+  if(state.m1Phase === 'm1_settle_intent'){
+    const ps=state.m1SettleTied.map(id=>state.players[id]).filter(p=>p.heldHeaven!==null&&!state.m1SettleWants.includes(p.id));
+    return `<div class="card"><div class="card-head"><div><span class="en" style="color:var(--gold)">Match 01 · Settlement</span><h2>天堂戰結算｜同額先表態</h2></div><span class="rule-tag">第 9 條</span></div>${renderCue('先表態','請並列持禮者選擇保留或參加換禮。','保留原禮者退出；只讓無禮者與想換禮者猜拳。')}${ps.map(p=>`<div class="callout"><strong>${p.name} · ${p.tokens} 幣</strong><div class="btn-row"><button class="ghost" data-settle-intent-keep="${p.id}">保留目前好禮</button><button class="primary" data-settle-intent-want="${p.id}">參加換禮排序</button></div></div>`).join('')}</div>`;
+  }
   if(state.m1Phase === 'm1_settle_rps'){
     return `
       <div class="card">
@@ -2219,7 +2211,7 @@ function renderMatch1(){
           <div><span class="en" style="color:var(--gold)">Match 01 · Settlement</span><h2>天堂戰結算｜同代幣猜拳</h2></div>
           <span class="rule-tag">第 9 條｜天堂結算</span>
         </div>
-        ${renderCue('結算猜拳', `以下未持好禮玩家同為最多代幣 (${state.players[state.m1SettleTied[0]].tokens} 枚)，請選猜拳勝者先挑`, '勝者先從天堂待領區挑選 1 份他人好禮。')}
+        ${renderCue('結算猜拳', `以下仍需選禮玩家同為最多代幣 (${state.players[state.m1SettleTied[0]].tokens} 枚)，請選猜拳勝者先挑`, '勝者先選；已持禮者可保留或換待領區好禮，無禮者只能領取。')}
         <div class="sim-strip"><button class="gold sm" id="btnRandSettleRps" type="button">🎲 隨機決定猜拳勝者</button></div>
         <div class="choice-grid">
           ${state.m1SettleTied.map(pid => `
@@ -2234,7 +2226,7 @@ function renderMatch1(){
 
   const cur = state.players[state.m1SettleCurrent];
   const legalPool = state.heavenPool.filter(oid => oid !== cur.id);
-  const onlySelfLeft = (legalPool.length === 0 && state.heavenPool.length === 1 && state.heavenPool[0] === cur.id);
+  const onlySelfLeft = (cur.heldHeaven === null && legalPool.length === 0 && state.heavenPool.length === 1 && state.heavenPool[0] === cur.id);
 
   return `
     <div class="card">
@@ -2244,8 +2236,8 @@ function renderMatch1(){
       </div>
       ${renderCue(
         onlySelfLeft ? '防自拿例外' : '待領區挑選',
-        onlySelfLeft ? `【${cur.name}】僅剩自己禮物，與代幣最少的已持禮者強制交換` : `輪到【${cur.name}】（${cur.tokens} 幣）從待領區選 1 份好禮`,
-        onlySelfLeft ? '依第 9 條，不得自拿自己準備的禮物，須與代幣最少的持禮者交換，並列時公開猜拳。' : '不得選擇自己準備的好禮；所有待領區清空後自動進入 MATCH 02。'
+        onlySelfLeft ? `【${cur.name}】僅剩自己禮物，與代幣最少的已持禮者強制交換` : `輪到【${cur.name}】（${cur.tokens} 幣）${cur.heldHeaven!==null?'保留或換禮':'從待領區選 1 份好禮'}`,
+        onlySelfLeft ? '依第 9 條，不得自拿自己準備的禮物，須與代幣最少的持禮者交換，並列時公開猜拳。' : '不得選自己的好禮或搶奪他人持有的好禮；換禮時原禮放回待領區。'
       )}
       ${onlySelfLeft ? `
         <div class="sim-strip"><button class="danger sm" id="btnRandRule9Swap" type="button">確認最低代幣者／模擬猜拳交換</button></div>
@@ -2257,6 +2249,7 @@ function renderMatch1(){
             </button>`).join('')}
         </div>
       ` : `
+        ${cur.heldHeaven!==null?`<div class="btn-row"><button class="primary" id="btnSettleKeep">保留目前好禮</button><span class="tiny muted">目前：${state.players[cur.heldHeaven].name} 的好禮</span></div>`:''}
         <div class="choice-grid">
           ${state.heavenPool.map(oid => {
             const isOwn = oid === cur.id;
@@ -2561,7 +2554,7 @@ function renderFinal(){
   if(state.finalPhase === 'decide'){
     const attempts=state.finalAttempts, remaining=remainingSnipeTargets(), cost=attempts.length?5:0;
     const legal=state.finalLegalTargets, canSnipe=!(selfFinal&&state.finalYesCount===0)&&sniper.tokens>=cost;
-    return `<div class="card"><div class="card-head"><div><span class="en">FINAL MATCH · 23–26</span><h2>${attempts.length?'追加狙擊':'匿名提示與終局抉擇'}</h2></div><span class="rule-tag">V8.0</span></div>
+    return `<div class="card"><div class="card-head"><div><span class="en">FINAL MATCH · 23–26</span><h2>${attempts.length?'追加狙擊':'匿名提示與終局抉擇'}</h2></div><span class="rule-tag">V8.1</span></div>
       ${renderCue('終局',sniper.name+' 的決戰選擇', '首次免費；失敗後每次先付 5 枚。嚴格大於才成功，平手算失敗。')}
       <div class="final-metrics"><div><small>決戰牌</small><b>${sniperCard}</b></div><div><small>匿名 YES</small><b>${state.finalYesCount}/${legal.length}</b></div><div><small>可用代幣</small><b>${sniper.tokens}</b></div><div><small>未狙擊目標</small><b>${remaining.length}</b></div></div>
       <div class="callout ${selfFinal?'warn':''}">最後壞禮：<strong>${owner.hellName}</strong> · ${owner.name}${selfFinal?'（自帶，禁止直接接受；YES > 0 必須免費狙擊一次）':''}</div>
@@ -2644,7 +2637,7 @@ function renderDone(){
           <span class="en" style="color:var(--gold-hi)">Epilogue · Merry Christmas</span>
           <h2 style="color:var(--gold-hi)">終章｜全員拆封天堂好禮・試玩驗證總表</h2>
         </div>
-        <span class="badge-staff">${errors.length === 0 ? 'V8.0 全數零異常 ✓' : '有異常請檢查'}</span>
+        <span class="badge-staff">${errors.length === 0 ? 'V8.1 全數零異常 ✓' : '有異常請檢查'}</span>
       </div>
       <p style="margin-bottom:14px">${state.finalSummary}</p>
       <div class="btn-row">
@@ -2726,6 +2719,9 @@ function bindMainEvents(){
   document.querySelectorAll('[data-m1-rps]').forEach(b => b.onclick = () => resolveM1Rps(Number(b.dataset.m1Rps)));
   document.querySelectorAll('[data-m1-pick]').forEach(b => b.onclick = () => confirmM1Assign(Number(b.dataset.m1Pick)));
 
+  if($('btnSettleKeep')) $('btnSettleKeep').onclick=confirmM1SettleKeep;
+  document.querySelectorAll('[data-settle-intent-keep]').forEach(b=>b.onclick=()=>declareM1Settle(+b.dataset.settleIntentKeep,false));
+  document.querySelectorAll('[data-settle-intent-want]').forEach(b=>b.onclick=()=>declareM1Settle(+b.dataset.settleIntentWant,true));
   if($('btnRandSettleRps')) $('btnRandSettleRps').onclick = () => pickM1SettleRps(pickRand(state.m1SettleTied));
   document.querySelectorAll('[data-settle-rps]').forEach(b => b.onclick = () => pickM1SettleRps(Number(b.dataset.settleRps)));
   document.querySelectorAll('[data-settle-pick]').forEach(b => b.onclick = () => confirmM1SettlePick(Number(b.dataset.settlePick)));
@@ -2793,7 +2789,7 @@ function exportPlaytestReport(){
   const { errors } = runInvariantAudit();
   const lines = [
     '====================================================',
-    'THE GIFT PLAN · 內部工作人員試玩演練報告 (V8.0 規則)',
+    'THE GIFT PLAN · 內部工作人員試玩演練報告 (V8.1 規則)',
     '產出時間：' + new Date().toLocaleString(),
     '目前階段：' + state.stage,
     '防呆稽核：' + (errors.length ? `${errors.length} 項異常` : '0 項異常（全數通過）'),
