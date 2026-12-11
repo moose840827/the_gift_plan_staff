@@ -4,37 +4,37 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="theme-color" content="#121916"/>
-<title>THE GIFT PLAN · 內部工作人員試玩演練沙盒（V7.1 優化介面版）</title>
+<title>THE GIFT PLAN · 內部工作人員試玩演練沙盒（V8.0 手機優先版）</title>
 <style>
 :root{
-  --ink:#121916;
-  --ink-2:#1b2621;
-  --green:#243E32;
-  --green-hi:#2f5443;
-  --green-soft:#eaf4ef;
-  --red:#791F2B;
-  --red-hi:#9c2938;
-  --red-soft:#fdf0f2;
-  --gold:#BCA16C;
-  --gold-hi:#e8cb8e;
-  --gold-soft:#fbf6e9;
-  --paper:#EAE5DA;
-  --cream:#FAF8F2;
-  --card:#FFFFFF;
-  --muted:#646960;
-  --line:#D5CEC0;
-  --line-light:#EAE4D8;
-  --ok:#1B7A4D;
-  --warn:#B36E0A;
-  --err:#B32335;
-  --radius:10px;
-  --radius-sm:6px;
-  --shadow:0 2px 12px rgba(18,25,22,.06);
-  --shadow-lg:0 10px 30px rgba(18,25,22,.14);
-  --serif:"Noto Serif CJK TC","Noto Serif TC","Songti TC","PMingLiU",Georgia,serif;
-  --sans:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
-  --en:Garamond,"Times New Roman",Georgia,serif;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+--ink:#121916;
+--ink-2:#1b2621;
+--green:#243E32;
+--green-hi:#2f5443;
+--green-soft:#eaf4ef;
+--red:#791F2B;
+--red-hi:#9c2938;
+--red-soft:#fdf0f2;
+--gold:#BCA16C;
+--gold-hi:#e8cb8e;
+--gold-soft:#fbf6e9;
+--paper:#EAE5DA;
+--cream:#FAF8F2;
+--card:#FFFFFF;
+--muted:#646960;
+--line:#D5CEC0;
+--line-light:#EAE4D8;
+--ok:#1B7A4D;
+--warn:#B36E0A;
+--err:#B32335;
+--radius:10px;
+--radius-sm:6px;
+--shadow:0 2px 12px rgba(18,25,22,.06);
+--shadow-lg:0 10px 30px rgba(18,25,22,.14);
+--serif:"Noto Serif CJK TC","Noto Serif TC","Songti TC","PMingLiU",Georgia,serif;
+--sans:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+--en:Garamond,"Times New Roman",Georgia,serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -42,10 +42,10 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);l
 h1,h2,h3,h4{margin-top:0;font-family:var(--serif);line-height:1.3}
 button,input,select{font:inherit}
 button{
-  cursor:pointer;border:1.5px solid var(--green);background:transparent;color:var(--green);
-  padding:8px 14px;border-radius:var(--radius-sm);font-weight:700;
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  transition:all .15s ease;user-select:none;
+cursor:pointer;border:1.5px solid var(--green);background:transparent;color:var(--green);
+padding:8px 14px;border-radius:var(--radius-sm);font-weight:700;
+display:inline-flex;align-items:center;justify-content:center;gap:6px;
+transition:all .15s ease;user-select:none;
 }
 button:hover:not(:disabled){background:#243e3212;transform:translateY(-1px)}
 button:active:not(:disabled){transform:translateY(0) scale(.98)}
@@ -62,10 +62,9 @@ button.ghost{border-color:var(--line);color:var(--ink);background:var(--card);fo
 button.ghost:hover:not(:disabled){border-color:var(--gold);background:var(--gold-soft)}
 button.sm{padding:5px 10px;font-size:.82rem}
 button.lg{padding:11px 20px;font-size:.96rem}
-
 input,select{
-  border:1.5px solid #C5BEB0;background:#fff;color:var(--ink);
-  border-radius:var(--radius-sm);padding:7px 10px;min-width:0;transition:border-color .15s,box-shadow .15s;
+border:1.5px solid #C5BEB0;background:#fff;color:var(--ink);
+border-radius:var(--radius-sm);padding:7px 10px;min-width:0;transition:border-color .15s,box-shadow .15s;
 }
 input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(36,62,50,.12);outline:none}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -74,51 +73,47 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .muted{color:var(--muted)}
 .tiny{font-size:.78rem}
 [hidden]{display:none!important}
-
-/* Top Bar */
 .topbar{
-  position:sticky;top:0;z-index:50;background:var(--ink);color:#f2ede2;
-  border-bottom:2px solid var(--gold);box-shadow:0 4px 20px rgba(0,0,0,.22);
+position:sticky;top:0;z-index:50;background:var(--ink);color:#f2ede2;
+border-bottom:2px solid var(--gold);box-shadow:0 4px 20px rgba(0,0,0,.22);
 }
 body[data-stage="hell"] .topbar{border-bottom-color:#c94d5c}
 body[data-stage="final"] .topbar,body[data-stage="done"] .topbar{border-bottom-color:var(--gold-hi)}
 .topbar-in{
-  max-width:1460px;margin:0 auto;padding:10px 18px;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+max-width:1460px;margin:0 auto;padding:10px 18px;
+display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
 }
 .brand-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .brand{font-family:var(--en);font-weight:700;font-size:1.12rem;letter-spacing:.12em;color:#fff}
 .brand::before{content:'◆';color:var(--gold);margin-right:8px;font-size:.75em}
 .badge-staff{
-  font-size:.72rem;padding:2px 9px;border-radius:99px;font-weight:700;
-  background:rgba(188,161,108,.18);border:1px solid rgba(188,161,108,.65);color:var(--gold-hi);
+font-size:.72rem;padding:2px 9px;border-radius:99px;font-weight:700;
+background:rgba(188,161,108,.18);border:1px solid rgba(188,161,108,.65);color:var(--gold-hi);
 }
 .top-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .tool-sep{width:1px;height:20px;background:rgba(255,255,255,.18);margin:0 2px}
 .top-tools button{
-  color:#ede8dc;border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06);
-  font-size:.8rem;padding:6px 11px;border-width:1px;
+color:#ede8dc;border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06);
+font-size:.8rem;padding:6px 11px;border-width:1px;
 }
 .top-tools button:hover:not(:disabled){background:rgba(188,161,108,.22);border-color:var(--gold-hi);color:#fff}
 .top-tools button.active-mode{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .top-tools button.btn-accent{border-color:rgba(188,161,108,.65);color:var(--gold-hi)}
-
-/* Visual Stage Stepper Bar */
 .stepper-bar{
-  background:var(--ink-2);border-bottom:1px solid rgba(255,255,255,.08);
+background:var(--ink-2);border-bottom:1px solid rgba(255,255,255,.08);
 }
 .stepper-in{
-  max-width:1460px;margin:0 auto;padding:8px 18px;
-  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+max-width:1460px;margin:0 auto;padding:8px 18px;
+display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
 }
 .stepper{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .step-item{
-  display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;
-  font-size:.78rem;color:#939c96;font-weight:600;transition:all .2s;
+display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;
+font-size:.78rem;color:#939c96;font-weight:600;transition:all .2s;
 }
 .step-num{
-  width:19px;height:19px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
-  font-size:.7rem;font-weight:800;background:rgba(255,255,255,.1);color:#aeb5b0;
+width:19px;height:19px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+font-size:.7rem;font-weight:800;background:rgba(255,255,255,.1);color:#aeb5b0;
 }
 .step-item.done{color:#9fd6b9}
 .step-item.done .step-num{background:#236647;color:#fff}
@@ -127,101 +122,85 @@ body[data-stage="final"] .topbar,body[data-stage="done"] .topbar{border-bottom-c
 body[data-stage="hell"] .step-item.active{background:rgba(196,65,81,.25);color:#ffd5da;border-color:#d95b6b}
 body[data-stage="hell"] .step-item.active .step-num{background:#c94555;color:#fff}
 .step-arrow{color:rgba(255,255,255,.22);font-size:.72rem}
-
 .audit-pill{
-  display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:99px;
-  font-size:.78rem;font-weight:700;background:rgba(31,111,74,.22);color:#9ce8c1;border:1px solid rgba(57,181,120,.38);
-  cursor:pointer;
+display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:99px;
+font-size:.78rem;font-weight:700;background:rgba(31,111,74,.22);color:#9ce8c1;border:1px solid rgba(57,181,120,.38);
+cursor:pointer;
 }
 .audit-pill.warn{background:rgba(184,116,14,.25);color:#ffd791;border-color:rgba(227,160,43,.5)}
 .audit-pill.err{background:rgba(189,37,55,.32);color:#ffc2ca;border-color:#e5485b}
 .audit-dot{width:8px;height:8px;border-radius:50%;background:#39b578;box-shadow:0 0 8px #39b578}
 .audit-pill.warn .audit-dot{background:#f0aa32;box-shadow:0 0 8px #f0aa32}
 .audit-pill.err .audit-dot{background:#ff5468;box-shadow:0 0 8px #ff5468}
-
-/* Main Workspace Layout */
 .workspace{
-  max-width:1460px;margin:0 auto;padding:18px;
-  display:grid;grid-template-columns:minmax(0,1.48fr) minmax(320px,.88fr);gap:18px;align-items:start;
+max-width:1460px;margin:0 auto;padding:18px;
+display:grid;grid-template-columns:minmax(0,1.48fr) minmax(320px,.88fr);gap:18px;align-items:start;
 }
-
-/* Cards & Host Action Banner */
 .card{
-  background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);
-  padding:20px;margin-bottom:16px;box-shadow:var(--shadow);
+background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);
+padding:20px;margin-bottom:16px;box-shadow:var(--shadow);
 }
 .card.dark{background:var(--ink);color:#f3eee3;border-color:var(--gold)}
 .card.dark .muted{color:#bfb9ab}
 .card-head{
-  display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
-  margin-bottom:14px;flex-wrap:wrap;
+display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+margin-bottom:14px;flex-wrap:wrap;
 }
 .card-head h2{margin:2px 0 0;font-size:1.42rem}
 .rule-tag{
-  display:inline-flex;align-items:center;gap:5px;
-  font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:99px;
-  background:var(--green-soft);color:var(--green);border:1px solid #b8d8c7;
+display:inline-flex;align-items:center;gap:5px;
+font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:99px;
+background:var(--green-soft);color:var(--green);border:1px solid #b8d8c7;
 }
 body[data-stage="hell"] .rule-tag{background:var(--red-soft);color:var(--red);border-color:#e8bcc2}
-
-/* Host Step Cue Banner */
 .host-cue{
-  display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border-radius:8px;
-  background:linear-gradient(135deg,#243E32 0%,#1c3027 100%);color:#f7f3ea;
-  margin-bottom:16px;border-left:5px solid var(--gold);box-shadow:0 3px 10px rgba(18,25,22,.12);
+display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border-radius:8px;
+background:linear-gradient(135deg,#243E32 0%,#1c3027 100%);color:#f7f3ea;
+margin-bottom:16px;border-left:5px solid var(--gold);box-shadow:0 3px 10px rgba(18,25,22,.12);
 }
 body[data-stage="hell"] .host-cue{background:linear-gradient(135deg,#6b1b26 0%,#4f131b 100%);border-left-color:#f0a3ac}
 body[data-stage="final"] .host-cue{background:linear-gradient(135deg,#2a2417 0%,#1c1810 100%);border-left-color:var(--gold-hi)}
 .cue-badge{
-  flex-shrink:0;padding:3px 9px;border-radius:5px;font-size:.74rem;font-weight:800;
-  background:var(--gold);color:var(--ink);letter-spacing:.04em;margin-top:2px;
+flex-shrink:0;padding:3px 9px;border-radius:5px;font-size:.74rem;font-weight:800;
+background:var(--gold);color:var(--ink);letter-spacing:.04em;margin-top:2px;
 }
 .cue-body{flex:1;min-width:0}
 .cue-title{font-weight:800;font-size:1rem;margin-bottom:2px;color:#fff}
 .cue-desc{font-size:.86rem;color:#dcd6c8;line-height:1.45}
-
 .callout{
-  border-left:4px solid var(--gold);background:var(--gold-soft);
-  padding:11px 14px;border-radius:0 6px 6px 0;margin:10px 0;font-size:.88rem;
+border-left:4px solid var(--gold);background:var(--gold-soft);
+padding:11px 14px;border-radius:0 6px 6px 0;margin:10px 0;font-size:.88rem;
 }
 .callout.ok{border-left-color:var(--ok);background:var(--green-soft);color:#144d32}
 .callout.warn{border-left-color:var(--warn);background:#fff6e5;color:#6e4304}
 .callout.err{border-left-color:var(--err);background:var(--red-soft);color:#781420}
 .btn-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
-
-/* Sticky Bottom Action Bar */
 .sticky-action{
-  position:sticky;bottom:14px;z-index:30;margin-top:16px;
-  background:rgba(255,255,255,.95);backdrop-filter:blur(8px);
-  border:1.5px solid var(--gold);border-radius:10px;padding:12px 16px;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  box-shadow:0 8px 26px rgba(18,25,22,.16);
+position:sticky;bottom:14px;z-index:30;margin-top:16px;
+background:rgba(255,255,255,.95);backdrop-filter:blur(8px);
+border:1.5px solid var(--gold);border-radius:10px;padding:12px 16px;
+display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+box-shadow:0 8px 26px rgba(18,25,22,.16);
 }
 .progress-meta{display:flex;align-items:center;gap:10px;font-size:.86rem;font-weight:700}
 .prog-bar{width:110px;height:8px;border-radius:99px;background:#e5dfd3;overflow:hidden}
 .prog-fill{height:100%;background:var(--green);border-radius:99px;transition:width .2s}
 body[data-stage="hell"] .prog-fill{background:var(--red)}
-
-/* Quick Sim Bar */
 .sim-strip{
-  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-  padding:9px 12px;background:#f1ece1;border:1px dashed #c4bba8;border-radius:7px;margin:10px 0 14px;
+display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+padding:9px 12px;background:#f1ece1;border:1px dashed #c4bba8;border-radius:7px;margin:10px 0 14px;
 }
 .sim-strip .sim-label{font-size:.78rem;font-weight:800;color:var(--muted);margin-right:4px}
-
-/* Edge-case Scenario Preset Grid */
 .preset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px;margin:12px 0}
 .preset-btn{
-  display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;
-  padding:12px 13px;background:var(--card);border:1.5px solid var(--line);border-radius:8px;color:var(--ink);font-weight:400;
+display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;
+padding:12px 13px;background:var(--card);border:1.5px solid var(--line);border-radius:8px;color:var(--ink);font-weight:400;
 }
 .preset-btn:hover{border-color:var(--gold);background:var(--gold-soft)}
 .preset-btn strong{font-family:var(--serif);font-size:.95rem;color:var(--green)}
 .preset-btn.hell strong{color:var(--red)}
 .preset-btn.final strong{color:#876829}
 .preset-btn small{font-size:.76rem;color:var(--muted);line-height:1.4}
-
-/* Tables */
 .tbl-wrap{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:8px;background:var(--card)}
 table{width:100%;border-collapse:collapse;font-size:.86rem}
 th,td{padding:9px 9px;border-bottom:1px solid var(--line-light);text-align:left;vertical-align:middle}
@@ -232,35 +211,29 @@ td img.ava{width:30px;height:30px;object-fit:contain;vertical-align:middle;margi
 .price-wrap:focus-within{border-color:var(--green);box-shadow:0 0 0 3px rgba(36,62,50,.12)}
 .price-wrap span{padding:0 7px;background:#f3efe6;color:var(--muted);font-size:.76rem;font-weight:700;height:100%;display:flex;align-items:center}
 .price-wrap input{border:0;box-shadow:none!important;padding:6px 7px;width:74px;font-weight:700}
-
-/* Countdown Timer */
 .timer-box{
-  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
-  background:var(--ink);color:#f3eee3;border:1px solid var(--gold);border-radius:8px;
-  padding:10px 16px;margin:10px 0 14px;
+display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+background:var(--ink);color:#f3eee3;border:1px solid var(--gold);border-radius:8px;
+padding:10px 16px;margin:10px 0 14px;
 }
 .timer-num{font:700 2.3rem/1 var(--en);color:var(--gold-hi);font-variant-numeric:tabular-nums;min-width:82px}
 .timer-num.urgent{color:#ff944d}
 .timer-num.expired{color:#ff6b7b}
 .timer-box button{color:#f3eee3;border-color:rgba(188,161,108,.6);padding:6px 12px;font-size:.82rem}
-
-/* Presenter Spotlight */
 .spotlight{
-  display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;
-  background:var(--card);border:1.5px solid var(--gold);border-radius:8px;padding:14px 16px;margin-bottom:12px;
+display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;
+background:var(--card);border:1.5px solid var(--gold);border-radius:8px;padding:14px 16px;margin-bottom:12px;
 }
 .spotlight img.big-ava{width:62px;height:62px;object-fit:contain}
 .secret-box{
-  background:var(--ink);color:#f4efe4;border:1px dashed var(--gold);border-radius:7px;
-  padding:10px 13px;font-size:.84rem;min-width:225px;
+background:var(--ink);color:#f4efe4;border:1px dashed var(--gold);border-radius:7px;
+padding:10px 13px;font-size:.84rem;min-width:225px;
 }
 .secret-blur{color:#a8a293;font-style:italic;margin-top:4px;font-size:.8rem}
-
-/* Betting Grid */
 .bid-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
 .bid-row{
-  display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:8px;
-  background:var(--card);border:1.5px solid var(--line);flex-wrap:wrap;transition:border-color .15s;
+display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:8px;
+background:var(--card);border:1.5px solid var(--line);flex-wrap:wrap;transition:border-color .15s;
 }
 .bid-row:hover{border-color:var(--gold)}
 .bid-row.picked{border-color:var(--green);background:#fafdfb}
@@ -271,52 +244,48 @@ body[data-stage="hell"] .bid-row.picked{border-color:#c9505e;background:#fffafb}
 .ab-toggle button{border:0;border-radius:0;padding:5px 11px;font-size:.82rem;background:transparent;color:var(--ink);transform:none!important}
 .ab-toggle button.sel{background:var(--green);color:#fff}
 .step-mini{
-  padding:4px 7px;font-size:.76rem;border-color:var(--line);color:var(--muted);background:#f7f4ed;
+padding:4px 7px;font-size:.76rem;border-color:var(--line);color:var(--muted);background:#f7f4ed;
 }
 .step-mini:hover:not(:disabled){color:var(--ink);border-color:var(--gold)}
-
-/* Match 02 Card Picker */
 .card-pick-row{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  padding:10px 12px;border-radius:8px;background:var(--card);border:1.5px solid var(--line);
+display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+padding:10px 12px;border-radius:8px;background:var(--card);border:1.5px solid var(--line);
 }
 .card-pick-row.done{border-color:#d88e97;background:#fffbfc}
 .picked-badge{
-  min-width:56px;text-align:center;padding:3px 8px;border-radius:6px;font-size:.78rem;font-weight:800;
-  background:#f0ece4;color:var(--muted);
+min-width:56px;text-align:center;padding:3px 8px;border-radius:6px;font-size:.78rem;font-weight:800;
+background:#f0ece4;color:var(--muted);
 }
 .picked-badge.has{background:var(--red);color:#fff;font-family:var(--en);font-size:.9rem}
 .hand-pills{display:flex;gap:5px;flex-wrap:wrap}
 .hand-pill{
-  min-width:34px;height:34px;padding:0 7px;font-size:.88rem;font-family:var(--en);font-weight:700;
-  border-radius:6px;border:1.5px solid #c2baa8;background:#fff;color:var(--ink);
+min-width:34px;height:34px;padding:0 7px;font-size:.88rem;font-family:var(--en);font-weight:700;
+border-radius:6px;border:1.5px solid #c2baa8;background:#fff;color:var(--ink);
 }
 .hand-pill:hover{border-color:var(--red);background:var(--red-soft)}
 .hand-pill.sel{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 2px 8px rgba(121,31,43,.32);transform:scale(1.06)}
-
-/* Rank Strip & Chain Pass Board */
 .legend-bar{
-  display:flex;gap:12px;flex-wrap:wrap;align-items:center;
-  padding:8px 12px;border-radius:7px;background:#f3efe6;border:1px solid var(--line);
-  font-size:.78rem;margin:10px 0;
+display:flex;gap:12px;flex-wrap:wrap;align-items:center;
+padding:8px 12px;border-radius:7px;background:#f3efe6;border:1px solid var(--line);
+font-size:.78rem;margin:10px 0;
 }
 .legend-item{display:inline-flex;align-items:center;gap:5px;font-weight:600}
 .leg-dot{width:11px;height:11px;border-radius:3px;display:inline-block}
 .rank-strip{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px;margin:14px 0;
+display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px;margin:14px 0;
 }
 @keyframes pulseLegal{
-  0%,100%{box-shadow:0 0 0 0 rgba(27,122,77,.28)}
-  50%{box-shadow:0 0 0 6px rgba(27,122,77,.08)}
+0%,100%{box-shadow:0 0 0 0 rgba(27,122,77,.28)}
+50%{box-shadow:0 0 0 6px rgba(27,122,77,.08)}
 }
 .rank-node{
-  position:relative;padding:11px 9px;border-radius:9px;text-align:center;
-  background:var(--card);border:1.5px solid var(--line);transition:all .15s;
+position:relative;padding:11px 9px;border-radius:9px;text-align:center;
+background:var(--card);border:1.5px solid var(--line);transition:all .15s;
 }
 .rank-node.passer{border:2px solid var(--gold);background:#fff8e3;box-shadow:0 0 0 3px rgba(188,161,108,.35)}
 .rank-node.legal{
-  border:2px solid var(--ok);background:var(--green-soft);cursor:pointer;
-  animation:pulseLegal 2.1s infinite;
+border:2px solid var(--ok);background:var(--green-soft);cursor:pointer;
+animation:pulseLegal 2.1s infinite;
 }
 .rank-node.legal:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(27,122,77,.22);animation:none}
 .rank-node.legal-exc{border:2px solid var(--warn);background:#fff5e0;cursor:pointer}
@@ -327,97 +296,89 @@ body[data-stage="hell"] .bid-row.picked{border-color:#c9505e;background:#fffafb}
 .rank-num{font-family:var(--en);font-weight:800;font-size:1.08rem;color:#7e6430}
 .rank-node img.ava{width:40px;height:40px;object-fit:contain;display:block;margin:3px auto}
 .rank-card-chip{
-  display:inline-block;padding:1px 8px;border-radius:99px;font-size:.72rem;font-weight:700;
-  background:var(--ink);color:var(--gold-hi);margin:3px 0;
+display:inline-block;padding:1px 8px;border-radius:99px;font-size:.72rem;font-weight:700;
+background:var(--ink);color:var(--gold-hi);margin:3px 0;
 }
 .rank-tag{
-  display:block;font-size:.73rem;font-weight:800;margin-top:6px;padding:4px 6px;border-radius:5px;
+display:block;font-size:.73rem;font-weight:800;margin-top:6px;padding:4px 6px;border-radius:5px;
 }
 .rank-tag.fw{background:var(--gold);color:var(--ink)}
 .rank-tag.ban{background:#791f2b1f;color:var(--red)}
 .rank-tag.ok{background:var(--ok);color:#fff}
 .rank-tag.exc{background:var(--warn);color:#fff}
 .gift-chip{
-  display:inline-flex;align-items:center;gap:4px;font-size:.74rem;padding:2px 7px;border-radius:5px;
-  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;
+display:inline-flex;align-items:center;gap:4px;font-size:.74rem;padding:2px 7px;border-radius:5px;
+max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;
 }
 .gift-chip.heaven{background:var(--green-soft);color:var(--green);border:1px solid #b8d8c7}
 .gift-chip.hell{background:var(--red-soft);color:var(--red);border:1px solid #e8bcc2}
 .gift-chip.self{background:var(--err);color:#fff;font-weight:700}
-
-/* Choice Cards */
 .choice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:12px 0}
 .choice-card{
-  display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:13px;border-radius:9px;text-align:left;
-  background:var(--card);border:1.5px solid #b7cbbd;color:var(--ink);box-shadow:0 2px 6px rgba(18,25,22,.04);
+display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:13px;border-radius:9px;text-align:left;
+background:var(--card);border:1.5px solid #b7cbbd;color:var(--ink);box-shadow:0 2px 6px rgba(18,25,22,.04);
 }
 .choice-card:hover:not(:disabled){background:var(--green-soft);border-color:var(--green);transform:translateY(-2px);box-shadow:0 6px 14px rgba(36,62,50,.12)}
 .choice-card.banned{border-color:#e0b4ba;background:#fdf4f5;opacity:.62;cursor:not-allowed;transform:none}
 .choice-card.snipe{border-color:var(--gold);background:#fffdf4}
 .choice-card.snipe:hover:not(:disabled){background:#fff5d6;border-color:#a88234}
-
-/* Final Split Options */
 .final-split{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
 .option-panel{
-  background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:15px 16px;
+background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:15px 16px;
 }
 .option-panel.snipe-panel{border-color:var(--gold);background:#fffdf8}
 .option-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .option-badge{
-  padding:2px 9px;border-radius:5px;font-size:.76rem;font-weight:800;
-  background:var(--ink);color:var(--gold-hi);
+padding:2px 9px;border-radius:5px;font-size:.76rem;font-weight:800;
+background:var(--ink);color:var(--gold-hi);
 }
-
-/* Right Sidebar */
 .sidebar{position:sticky;top:116px;display:flex;flex-direction:column;gap:14px}
 .side-summary{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;
+display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;
 }
 .s-metric{
-  background:var(--card);border:1px solid var(--line-light);border-radius:7px;padding:7px 8px;text-align:center;
+background:var(--card);border:1px solid var(--line-light);border-radius:7px;padding:7px 8px;text-align:center;
 }
 .s-metric b{display:block;font-family:var(--en);font-size:1.15rem;color:var(--ink);line-height:1.1}
 .s-metric span{font-size:.7rem;color:var(--muted)}
 .side-tabs{display:flex;border-bottom:1px solid var(--line);margin:-6px -20px 12px;padding:0 12px;gap:4px}
 .side-tabs button{
-  flex:1;border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 6px;
-  font-size:.84rem;color:var(--muted);background:transparent;transform:none!important;
+flex:1;border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 6px;
+font-size:.84rem;color:var(--muted);background:transparent;transform:none!important;
 }
 .side-tabs button.active{color:var(--green);border-bottom-color:var(--gold);font-weight:800}
 .player-mini-list{display:flex;flex-direction:column;gap:6px;max-height:54vh;overflow-y:auto;padding-right:2px}
 .p-mini{
-  display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;
-  padding:8px 10px;border-radius:7px;background:var(--card);border:1px solid var(--line-light);font-size:.8rem;
+display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;
+padding:8px 10px;border-radius:7px;background:var(--card);border:1px solid var(--line-light);font-size:.8rem;
 }
 .p-mini.speaker{border:1.5px solid var(--gold);background:#fff9e8}
 .p-mini.self-warn{border:1.5px solid var(--err);background:#fff0f2}
 .p-mini img{width:28px;height:28px;object-fit:contain}
 .p-mini-meta{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
 .tok-pill{
-  font-family:var(--en);font-weight:800;font-size:.82rem;padding:2px 8px;border-radius:99px;
-  background:var(--gold-soft);color:#6e5520;border:1px solid #d9c395;white-space:nowrap;
+font-family:var(--en);font-weight:800;font-size:.82rem;padding:2px 8px;border-radius:99px;
+background:var(--gold-soft);color:#6e5520;border:1px solid #d9c395;white-space:nowrap;
 }
 .log-list{max-height:54vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;font-size:.8rem}
 .log-item{
-  padding:8px 10px;border-radius:6px;background:var(--card);border-left:3.5px solid var(--green);
-  border-top:1px solid var(--line-light);border-right:1px solid var(--line-light);border-bottom:1px solid var(--line-light);
+padding:8px 10px;border-radius:6px;background:var(--card);border-left:3.5px solid var(--green);
+border-top:1px solid var(--line-light);border-right:1px solid var(--line-light);border-bottom:1px solid var(--line-light);
 }
 .log-item.hell{border-left-color:var(--red)}
 .log-item.final{border-left-color:var(--gold)}
 .log-item.warn{border-left-color:var(--warn);background:#fffaf0}
 .log-item.err{border-left-color:var(--err);background:#fff1f3}
 .log-meta{font-size:.7rem;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:2px}
-
-/* Modals */
 dialog.qa-dialog{
-  border:2px solid var(--gold);border-radius:12px;padding:0;
-  max-width:min(94vw,780px);width:100%;background:var(--cream);color:var(--ink);
-  box-shadow:0 24px 64px rgba(0,0,0,.55);
+border:2px solid var(--gold);border-radius:12px;padding:0;
+max-width:min(94vw,780px);width:100%;background:var(--cream);color:var(--ink);
+box-shadow:0 24px 64px rgba(0,0,0,.55);
 }
 dialog.qa-dialog::backdrop{background:rgba(12,18,16,.76);backdrop-filter:blur(4px)}
 .dlg-head{
-  background:var(--ink);color:#f3eee3;padding:14px 18px;
-  display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--gold);
+background:var(--ink);color:#f3eee3;padding:14px 18px;
+display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--gold);
 }
 .dlg-head h3{margin:0;color:var(--gold-hi);font-size:1.15rem}
 .dlg-head button{color:#f3eee3;border-color:var(--gold);padding:4px 12px;font-size:.82rem}
@@ -427,26 +388,32 @@ dialog.qa-dialog::backdrop{background:rgba(12,18,16,.76);backdrop-filter:blur(4p
 .stat-box strong{display:block;font-family:var(--en);font-size:1.85rem;color:var(--green);line-height:1.1}
 .stat-box.hell strong{color:var(--red)}
 .stat-box span{font-size:.78rem;color:var(--muted)}
-
-/* Toast Feedback */
 .toast-wrap{
-  position:fixed;right:18px;bottom:18px;z-index:80;display:flex;flex-direction:column;gap:8px;pointer-events:none;
+position:fixed;right:18px;bottom:18px;z-index:80;display:flex;flex-direction:column;gap:8px;pointer-events:none;
 }
 .toast{
-  background:var(--ink);color:#f8f4ea;border-left:4px solid var(--gold);
-  padding:10px 15px;border-radius:7px;font-size:.84rem;font-weight:600;
-  box-shadow:0 10px 26px rgba(0,0,0,.32);animation:toastIn .2s ease;
+background:var(--ink);color:#f8f4ea;border-left:4px solid var(--gold);
+padding:10px 15px;border-radius:7px;font-size:.84rem;font-weight:600;
+box-shadow:0 10px 26px rgba(0,0,0,.32);animation:toastIn .2s ease;
 }
 @keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-
 @media(max-width:980px){
-  .workspace{grid-template-columns:1fr;padding:12px}
-  .sidebar{position:static}
-  .bid-grid{grid-template-columns:1fr}
-  .spotlight{grid-template-columns:1fr}
-  .tool-sep{display:none}
+.workspace{grid-template-columns:1fr;padding:12px}
+.sidebar{position:static}
+.bid-grid{grid-template-columns:1fr}
+.spotlight{grid-template-columns:1fr}
+.tool-sep{display:none}
 }
-</style>
+:root{--radius:9px;--shadow:none;--shadow-lg:none}body{background:#f1eee7}.card{box-shadow:none;padding:16px}.host-cue,.sticky-action,.topbar{box-shadow:none}.rank-node.legal{animation:none}.rank-node,.choice-card,button{transition:none}.top-tools{gap:5px}.top-tools button{font-size:.78rem}.final-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:var(--ink);color:var(--gold-hi);padding:12px;border-radius:8px}.final-metrics div{display:grid;text-align:center;gap:4px}.final-metrics small{font-size:.72rem;color:#e5ded0}.final-metrics b{font:700 1.65rem var(--en)}.excluded{font-size:.82rem;margin-top:16px;padding:10px;border:1px solid var(--line);border-radius:7px}.excluded div{padding:5px 0}.mobile-nav{display:none}.setup-meta{font-size:.82rem;color:var(--muted);margin:10px 0}.mobile-menu{display:contents}
+@media(max-width:700px){
+html{scroll-behavior:auto}body{font-size:15px;padding-bottom:calc(72px + env(safe-area-inset-bottom))}.topbar{position:sticky;top:0}.topbar-in{padding:8px 12px;gap:6px}.brand-wrap{width:100%;justify-content:space-between;gap:4px}.brand{font-size:1rem;letter-spacing:.07em}.badge-staff{font-size:.66rem}.top-tools{display:none}.stepper-in{padding:5px 10px;gap:5px;flex-wrap:nowrap}.stepper{flex-wrap:nowrap;gap:3px}.step-item{padding:3px 5px;font-size:.68rem;gap:3px;white-space:nowrap}.step-num{width:16px;height:16px;font-size:.65rem}.step-arrow{display:none}.audit-pill{font-size:.66rem;padding:4px 6px;white-space:nowrap;gap:4px}.audit-dot{width:6px;height:6px;box-shadow:none}.workspace{padding:9px;gap:8px;display:block}.card{padding:12px;margin-bottom:10px}.card-head{gap:6px;margin-bottom:10px}.card-head h2{font-size:1.2rem}.rule-tag{font-size:.7rem;padding:3px 7px}.host-cue{padding:10px;gap:7px;margin-bottom:10px;display:block}.cue-badge{display:inline-block;margin:0 0 5px}.cue-title{font-size:.96rem}.cue-desc{font-size:.82rem}.spotlight{display:flex;flex-wrap:wrap;gap:8px;padding:10px}.spotlight img.big-ava{width:36px;height:36px}.secret-box{width:100%;min-width:0}.timer-box{padding:8px 10px;gap:8px}.timer-num{font-size:1.8rem}.btn-row{gap:6px}.btn-row>button{flex:1 1 auto}button,button.sm,button.lg{min-height:44px;padding:8px 10px}input,select{font-size:16px;min-height:42px}.ab-toggle button{min-width:43px;min-height:42px}.bid-grid{gap:6px}.bid-row{padding:7px;gap:6px;flex-wrap:wrap}.bid-row .p-name{min-width:85px;flex:1}.bid-row img{width:23px;height:23px}.price-wrap input{width:65px}.step-mini{display:none!important}.hand-pills{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:5px}.hand-pill{min-width:0!important;min-height:42px!important;padding:0!important}.card-pick-row{gap:6px;padding:8px}.card-pick-row .picked-badge{order:-1}.choice-grid,.preset-grid,.rank-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.choice-card,.rank-node,.preset-btn{min-width:0;padding:9px;overflow-wrap:anywhere}.choice-card img,.rank-node img{display:none}.rank-node.legal,.rank-node.legal-exc{min-height:94px}.rank-node.blocked{opacity:.62}.sticky-action{position:sticky;bottom:calc(62px + env(safe-area-inset-bottom));padding:8px;gap:5px;margin-top:10px;z-index:20;backdrop-filter:none;background:#fff}.sticky-action>button{width:100%}.sticky-action .progress-meta{font-size:.78rem}.prog-bar{width:70px}.sim-strip{padding:7px;gap:5px;margin:8px 0}.sim-strip .sim-label{width:100%}.sidebar{display:none}.side-tabs{margin:-4px -12px 8px;padding:0 6px}.player-mini-list,.log-list{max-height:none;overflow:visible}.mobile-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--ink);padding:5px 7px calc(5px + env(safe-area-inset-bottom));border-top:1px solid var(--gold);gap:4px}.mobile-nav button{font-size:.78rem;border:0;color:#e5ded0;background:transparent;min-width:0;min-height:48px;padding:5px;display:grid;gap:1px;line-height:1.1}.mobile-nav button.active{background:#31483b;color:var(--gold-hi)}.mobile-nav b{font-size:.98rem}.workspace[data-view="side"] #mainStage{display:none}.workspace[data-view="side"] .sidebar{display:block}.toast-wrap{bottom:calc(70px + env(safe-area-inset-bottom));right:8px;left:8px}.toast{font-size:.82rem}.dlg-body{padding:12px;max-height:74dvh}.dlg-head{padding:10px}.dlg-head h3{font-size:1rem}.final-metrics{gap:5px;padding:9px}.final-metrics b{font-size:1.4rem}.final-metrics small{font-size:.65rem}.option-panel{padding:10px}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tbl-wrap{overflow:auto}.tbl-wrap table{font-size:.79rem}body[data-stage="setup"] #mainStage .tbl-wrap{border:0;background:transparent;overflow:visible}body[data-stage="setup"] #mainStage table,body[data-stage="setup"] #mainStage tbody{display:block}body[data-stage="setup"] #mainStage thead{display:none}body[data-stage="setup"] #mainStage tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;background:white;border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:8px}body[data-stage="setup"] #mainStage td{padding:0;border:0;display:flex;flex-direction:column;align-items:stretch;min-width:0}body[data-stage="setup"] #mainStage td:first-child{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;gap:5px}body[data-stage="setup"] #mainStage td input{width:100%!important}body[data-stage="setup"] #mainStage td:nth-child(2):before{content:'天堂好禮';font-size:.7rem}body[data-stage="setup"] #mainStage td:nth-child(3):before{content:'好禮 A/B';font-size:.7rem}body[data-stage="setup"] #mainStage td:nth-child(4):before{content:'真實價格';font-size:.7rem}body[data-stage="setup"] #mainStage td:nth-child(5):before{content:'地獄壞禮';font-size:.7rem}body[data-stage="setup"] #mainStage td:first-child img{display:none}.setup-details>summary{cursor:pointer;padding:12px;background:#fff;border:1px solid var(--line);border-radius:7px;font-weight:700}.setup-details[open]>summary{margin-bottom:8px}
+}
+@media(max-width:380px){.step-item{font-size:.62rem;padding:3px}.brand{font-size:.9rem}.badge-staff{font-size:.58rem}.audit-pill{font-size:.61rem}.choice-grid{gap:5px}.bid-row .p-name{flex-basis:100%}}
+@media(min-width:701px){.setup-details>summary{cursor:pointer;padding:10px;font-weight:700}.workspace[data-view="side"] #mainStage{display:block}}
+@media(max-width:700px){
+.stepper-in{flex-wrap:nowrap;justify-content:space-between}.stepper{min-width:0;flex:1}.step-item:not(.active)>span:last-child{display:none}.step-item.active{flex-shrink:0}.step-item:not(.active){padding:2px}.stepper .step-num{flex-shrink:0}.audit-pill{flex-shrink:0}.audit-pill{min-height:30px!important}.workspace,#mainStage,.card,.sidebar{min-width:0;max-width:100%}.card{overflow-wrap:anywhere}.sticky-action{position:relative;bottom:auto;z-index:1}.sticky-action button{white-space:normal}.card-head h2{overflow-wrap:anywhere}.spotlight>div{min-width:0}.stepper-bar{overflow:hidden}.topbar .brand-wrap{flex-wrap:nowrap}.snipe-grid .choice-card{min-height:70px}.setup-details .ab-toggle{align-self:flex-start}
+}
+.mobile-hand{display:none}@media(max-width:700px){.mobile-hand{display:block;min-width:76px;max-width:100px;font-weight:700}.card-pick-row .hand-pills,.card-pick-row .picked-badge{display:none}.card-pick-row{flex-wrap:nowrap}.card-pick-row>div:first-child{flex:1;min-width:0}.card-pick-row img{width:24px!important;height:24px!important}.step-item.active{max-width:155px}.toast-wrap{max-height:85px}.bid-row .ab-toggle button{padding:6px 8px}.sim-strip button{font-size:.75rem}.choice-card.snipe{min-height:72px}}</style>
 </head>
 <body data-stage="setup">
 
@@ -454,10 +421,10 @@ dialog.qa-dialog::backdrop{background:rgba(12,18,16,.76);backdrop-filter:blur(4p
   <div class="topbar-in">
     <div class="brand-wrap">
       <div class="brand">THE GIFT PLAN</div>
-      <span class="badge-staff">工作人員演練沙盒 · V7.1</span>
+      <span class="badge-staff">工作人員演練沙盒 · V8.0</span>
     </div>
     <div class="top-tools">
-      <button id="btnGodMode" class="active-mode" type="button" title="切換是否顯示秘密答案、價格與手牌">👁 上帝視角：全顯</button>
+      <button id="btnGodMode" type="button" title="切換是否顯示秘密答案、價格與手牌">盲測視角：遮蔽</button>
       <button id="btnUndo" type="button" disabled="">↶ 上一步</button>
       <span class="tool-sep"></span>
       <button id="btnScenarios" class="btn-accent" type="button">🧪 極端情境演練</button>
@@ -497,12 +464,14 @@ dialog.qa-dialog::backdrop{background:rgba(12,18,16,.76);backdrop-filter:blur(4p
   </aside>
 </main>
 
+<nav class="mobile-nav" aria-label="演練導覽"><button id="navPlay" class="active"><b>▶</b>演練</button><button id="navPlayers"><b>▦</b>玩家</button><button id="navAudit"><b>✓</b>稽核</button><button id="navTools"><b>⋯</b>工具</button></nav>
+<dialog class="qa-dialog" id="toolsDialog"><div class="dlg-head"><h3>演練工具</h3><button id="closeTools">關閉</button></div><div class="dlg-body"><div id="mobileTools" class="choice-grid"></div></div></dialog>
 <div class="toast-wrap" id="toastWrap"></div>
 
 <!-- SCENARIO PRESETS MODAL -->
 <dialog class="qa-dialog" id="scenarioDialog">
   <div class="dlg-head">
-    <h3>🧪 V7.1 極端情境與邊界條件快速演練</h3>
+    <h3>🧪 V8.0 極端情境與邊界條件快速演練</h3>
     <button id="closeScenarioDlg" type="button">關閉</button>
   </div>
   <div class="dlg-body">
@@ -514,11 +483,11 @@ dialog.qa-dialog::backdrop{background:rgba(12,18,16,.76);backdrop-filter:blur(4p
 <!-- 100-GAME MONTE CARLO STRESS TEST MODAL -->
 <dialog class="qa-dialog" id="stressDialog">
   <div class="dlg-head">
-    <h3>⚡ V7.1 規則引擎壓力測試（自動模擬完整對局）</h3>
+    <h3>⚡ V8.0 規則引擎壓力測試（自動模擬完整對局）</h3>
     <button id="closeStressDlg" type="button">關閉</button>
   </div>
   <div class="dlg-body">
-    <p style="margin-top:0">嚴格依照 V7.1 全部 27 條規則自動模擬完整對局（含天堂戰 11 輪、結算、地獄戰 10 輪、連鎖防火牆、第 20 條清算、終局狙擊與第 26 條防自拿），確認不會發生死鎖或違反不變量。</p>
+    <p style="margin-top:0">依 V8.0 核心分配與代幣規則自動模擬完整對局（含天堂戰 11 輪、結算、地獄戰 10 輪、連鎖防火牆、第 20 條清算、終局狙擊與第 26 條防自拿），檢查禮物守恆、牌組完整、代幣與終局分配等不變量；不代表覆蓋所有操作情境。</p>
     <div class="btn-row">
       <button class="primary" id="runStress100" type="button">跑 100 局壓力測試</button>
       <button class="gold" id="runStress500" type="button">跑 500 局深度壓力測試</button>
@@ -529,7 +498,7 @@ dialog.qa-dialog::backdrop{background:rgba(12,18,16,.76);backdrop-filter:blur(4p
 
 <script>
 'use strict';
-const ASSETS = {"player-01": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSIxMjgsMzIgMTc0LDgwIDEyOCwxMjggODIsODAiIGZpbGw9IiNERkMxQTAiLz48cG9seWdvbiBwb2ludHM9IjEyOCwzMiAxNzQsODAgMTUwLDcxIDExOSw5OCA4Miw4MCIgZmlsbD0iIzE5MUIxOSIvPjxwb2x5Z29uIHBvaW50cz0iNDksMTM5IDIwNywxMzkgMTI4LDIzNyIgZmlsbD0iIzI0M0UzMiIvPjxwb2x5Z29uIHBvaW50cz0iMTAxLDEzOSAxNTUsMTM5IDEyOCwxNjYiIGZpbGw9IiNCQ0ExNkMiLz48L3N2Zz4=", "player-02": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSIxMjgsMzIgMTc0LDgwIDEyOCwxMjggODIsODAiIGZpbGw9IiNERkMxQTAiLz48cG9seWdvbiBwb2ludHM9IjEyOCwzMiAxNzQsODAgMTYwLDkyIDEyOCw1OCA5Niw5MiA4Miw4MCIgZmlsbD0iIzE5MUIxOSIvPjxwb2x5Z29uIHBvaW50cz0iNDksMTM5IDIwNywxMzkgMTI4LDIzNyIgZmlsbD0iIzI0M0UzMiIvPjxwb2x5Z29uIHBvaW50cz0iMTAxLDEzOSAxNTUsMTM5IDEyOCwxNjYiIGZpbGw9IiNCQ0ExNkMiLz48L3N2Zz4=", "player-03": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSIxMjgsMzIgMTc0LDgwIDEyOCwxMjggODIsODAiIGZpbGw9IiNERkMxQTAiLz48cG9seWdvbiBwb2ludHM9IjgyLDgwIDczLDU5IDg1LDM4IDEwNiw0MCAxMjgsMjQgMTUxLDM5IDE3MiwzNiAxODMsNTkgMTc0LDgwIDE1Myw2OCAxMjgsODIgMTAzLDY4IiBmaWxsPSIjMTkxQjE5Ii8+PHBvbHlnb24gcG9pbnRzPSI0OSwxMzkgMjA3LDEzOSAxMjgsMjM3IiBmaWxsPSIjMjQzRTMyIi8+PHBvbHlnb24gcG9pbnRzPSIxMDEsMTM5IDE1NSwxMzkgMTI4LDE2NiIgZmlsbD0iI0JDQTE2QyIvPjwvc3ZnPg==", "player-04": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSI4Niw3NSA3MiwxMDUgODEsMTIxIDczLDEzNyA4MiwxNTMgOTUsMTM4IDg4LDEyMSA5OSwxMDEiIGZpbGw9IiMxOTFCMTkiLz48cG9seWdvbiBwb2ludHM9IjE3MCw3NSAxODQsMTA1IDE3NSwxMjEgMTgzLDEzNyAxNzQsMTUzIDE2MSwxMzggMTY4LDEyMSAxNTcsMTAxIiBmaWxsPSIjMTkxQjE5Ii8+PHBvbHlnb24gcG9pbnRzPSIxMjgsMzIgMTc0LDgwIDEyOCwxMjggODIsODAiIGZpbGw9IiNERkMxQTAiLz48cG9seWdvbiBwb2ludHM9IjEyOCwzMiAxNzQsODAgMTYwLDgzIDEyOCw1OCA5Niw4MyA4Miw4MCIgZmlsbD0iIzE5MUIxOSIvPjxwb2x5Z29uIHBvaW50cz0iNDksMTM5IDIwNywxMzkgMTI4LDIzNyIgZmlsbD0iIzI0M0UzMiIvPjxwb2x5Z29uIHBvaW50cz0iMTAxLDEzOSAxNTUsMTM5IDEyOCwxNjYiIGZpbGw9IiNCQ0ExNkMiLz48L3N2Zz4=", "player-05": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSI4Nyw2OCA2NywxMzQgMTA1LDEzNCAxMjgsODcgMTUxLDEzNCAxODksMTM0IDE2OSw2OCIgZmlsbD0iIzE5MUIxOSIvPjxwb2x5Z29uIHBvaW50cz0iMTI4LDMyIDE3NCw4MCAxMjgsMTI4IDgyLDgwIiBmaWxsPSIjREZDMUEwIi8+PHBvbHlnb24gcG9pbnRzPSIxMjgsMzIgMTc0LDgwIDE1Nyw3NCAxMjgsNjcgOTksNzQgODIsODAiIGZpbGw9IiMxOTFCMTkiLz48cG9seWdvbiBwb2ludHM9IjQ5LDEzOSAyMDcsMTM5IDEyOCwyMzciIGZpbGw9IiMyNDNFMzIiLz48cG9seWdvbiBwb2ludHM9IjEwMSwxMzkgMTU1LDEzOSAxMjgsMTY2IiBmaWxsPSIjQkNBMTZDIi8+PC9zdmc+", "player-06": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSIxNTksNTggMTg0LDg2IDE5NSwxNTIgMTUwLDE0MiAxNDYsOTAiIGZpbGw9IiMxOTFCMTkiLz48cG9seWdvbiBwb2ludHM9IjEyOCwzMiAxNzQsODAgMTI4LDEyOCA4Miw4MCIgZmlsbD0iI0RGQzFBMCIvPjxwb2x5Z29uIHBvaW50cz0iMTI4LDMyIDE3NCw4MCAxNTgsOTAgMTI2LDU4IDk2LDg3IDgyLDgwIiBmaWxsPSIjMTkxQjE5Ii8+PHBvbHlnb24gcG9pbnRzPSI0OSwxMzkgMjA3LDEzOSAxMjgsMjM3IiBmaWxsPSIjMjQzRTMyIi8+PHBvbHlnb24gcG9pbnRzPSIxMDEsMTM5IDE1NSwxMzkgMTI4LDE2NiIgZmlsbD0iI0JDQTE2QyIvPjwvc3ZnPg==", "player-07": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSIxMjgsMzIgMTc0LDgwIDEyOCwxMjggODIsODAiIGZpbGw9IiNERkMxQTAiLz48cG9seWdvbiBwb2ludHM9IjgyLDc2IDkwLDQ3IDExNSwyOCAxNDgsMzIgMTcxLDU0IDE3NCw3NiAxOTgsNzggMTk4LDg3IDgyLDg3IiBmaWxsPSIjMTkxQjE5Ii8+PHJlY3QgeD0iMTQ1IiB5PSI1MCIgd2lkdGg9IjE1IiBoZWlnaHQ9IjciIHJ4PSIwIiBmaWxsPSIjQkNBMTZDIi8+PHBvbHlnb24gcG9pbnRzPSI0OSwxMzkgMjA3LDEzOSAxMjgsMjM3IiBmaWxsPSIjMjQzRTMyIi8+PHBvbHlnb24gcG9pbnRzPSIxMDEsMTM5IDE1NSwxMzkgMTI4LDE2NiIgZmlsbD0iI0JDQTE2QyIvPjwvc3ZnPg==", "player-08": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSIxNTQsNDggMTg2LDI4IDIwNSw0MiAyMDEsODcgMTczLDEwMCAxNTksNzYiIGZpbGw9IiMxOTFCMTkiLz48cG9seWdvbiBwb2ludHM9IjEyOCwzMiAxNzQsODAgMTI4LDEyOCA4Miw4MCIgZmlsbD0iI0RGQzFBMCIvPjxwb2x5Z29uIHBvaW50cz0iMTI4LDMyIDE3NCw4MCAxNTUsNzAgMTI4LDUzIDEwMSw3MCA4Miw4MCIgZmlsbD0iIzE5MUIxOSIvPjxwb2x5Z29uIHBvaW50cz0iNDksMTM5IDIwNywxMzkgMTI4LDIzNyIgZmlsbD0iIzI0M0UzMiIvPjxwb2x5Z29uIHBvaW50cz0iMTAxLDEzOSAxNTUsMTM5IDEyOCwxNjYiIGZpbGw9IiNCQ0ExNkMiLz48L3N2Zz4=", "player-09": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PGNpcmNsZSBjeD0iMTI4IiBjeT0iMjgiIHI9IjIyIiBmaWxsPSIjMTkxQjE5Ii8+PHBvbHlnb24gcG9pbnRzPSIxMjgsMzIgMTc0LDgwIDEyOCwxMjggODIsODAiIGZpbGw9IiNERkMxQTAiLz48cG9seWdvbiBwb2ludHM9IjEyOCwzMiAxNzQsODAgMTYwLDc3IDEyOCw1NyA5Niw3NyA4Miw4MCIgZmlsbD0iIzE5MUIxOSIvPjxwb2x5Z29uIHBvaW50cz0iNDksMTM5IDIwNywxMzkgMTI4LDIzNyIgZmlsbD0iIzI0M0UzMiIvPjxwb2x5Z29uIHBvaW50cz0iMTAxLDEzOSAxNTUsMTM5IDEyOCwxNjYiIGZpbGw9IiNCQ0ExNkMiLz48L3N2Zz4=", "player-10": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSI4NCw2NyA2NCwxNTggMTAyLDE0NSAxMTYsODggMTQwLDg4IDE1NCwxNDUgMTkyLDE1OCAxNzIsNjciIGZpbGw9IiMxOTFCMTkiLz48cG9seWdvbiBwb2ludHM9IjEyOCwzMiAxNzQsODAgMTI4LDEyOCA4Miw4MCIgZmlsbD0iI0RGQzFBMCIvPjxwb2x5Z29uIHBvaW50cz0iMTI4LDMyIDE3NCw4MCAxNjIsOTYgMTI4LDU0IDk0LDk2IDgyLDgwIiBmaWxsPSIjMTkxQjE5Ii8+PHBvbHlnb24gcG9pbnRzPSI0OSwxMzkgMjA3LDEzOSAxMjgsMjM3IiBmaWxsPSIjMjQzRTMyIi8+PHBvbHlnb24gcG9pbnRzPSIxMDEsMTM5IDE1NSwxMzkgMTI4LDE2NiIgZmlsbD0iI0JDQTE2QyIvPjwvc3ZnPg==", "player-11": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSIxMjgsMzIgMTc0LDgwIDEyOCwxMjggODIsODAiIGZpbGw9IiNERkMxQTAiLz48cG9seWdvbiBwb2ludHM9IjEyOCwzMiAxNzQsODAgMTUwLDcyIDEyOCw1NyAxMDYsNzIgODIsODAiIGZpbGw9IiMxOTFCMTkiLz48cmVjdCB4PSI5NCIgeT0iNzciIHdpZHRoPSIyNyIgaGVpZ2h0PSIyMSIgcng9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMTkxNiIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHJlY3QgeD0iMTM1IiB5PSI3NyIgd2lkdGg9IjI3IiBoZWlnaHQ9IjIxIiByeD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIxOTE2IiBzdHJva2Utd2lkdGg9IjUiLz48cGF0aCBkPSJNMTIxIDg2IEgxMzUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMTkxNiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBvbHlnb24gcG9pbnRzPSI0OSwxMzkgMjA3LDEzOSAxMjgsMjM3IiBmaWxsPSIjMjQzRTMyIi8+PHBvbHlnb24gcG9pbnRzPSIxMDEsMTM5IDE1NSwxMzkgMTI4LDE2NiIgZmlsbD0iI0JDQTE2QyIvPjwvc3ZnPg==", "gift-unknown": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBhdGggZD0iTTEyOCA3NSBDODggNjUgNjUgMjggOTQgMjggUTExNCAyOSAxMjggNzUgQzE2OCA2NSAxOTEgMjggMTYyIDI4IFExNDIgMjkgMTI4IDc1IiBmaWxsPSJub25lIiBzdHJva2U9IiNCQ0ExNkMiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxyZWN0IHg9IjQ2IiB5PSI3NiIgd2lkdGg9IjE2NCIgaGVpZ2h0PSIxNDQiIHJ4PSIwIiBmaWxsPSIjNzM3ODcyIiBzdHJva2U9IiNCQ0ExNkMiIHN0cm9rZS13aWR0aD0iNCIvPjxyZWN0IHg9IjExOSIgeT0iNzYiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNDQiIHJ4PSIwIiBmaWxsPSIjQkNBMTZDIi8+PHJlY3QgeD0iNDYiIHk9IjEyOCIgd2lkdGg9IjE2NCIgaGVpZ2h0PSIxOCIgcng9IjAiIGZpbGw9IiNCQ0ExNkMiLz48Y2lyY2xlIGN4PSIxMjgiIGN5PSIxNTEiIHI9IjMyIiBmaWxsPSIjNzM3ODcyIi8+PHRleHQgeD0iMTI4IiB5PSIxNjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJUaW1lcyBOZXcgUm9tYW4sIE5vdG8gU2VyaWYgQ0pLIFRDLCBTb25ndGkgVEMsIFBNaW5nTGlVLCBzZXJpZiIgZm9udC1zaXplPSI0OSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI0UzREVEMiI+PzwvdGV4dD48L3N2Zz4=", "gift-heaven": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBhdGggZD0iTTEyOCA3NSBDODggNjUgNjUgMjggOTQgMjggUTExNCAyOSAxMjggNzUgQzE2OCA2NSAxOTEgMjggMTYyIDI4IFExNDIgMjkgMTI4IDc1IiBmaWxsPSJub25lIiBzdHJva2U9IiNCQ0ExNkMiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxyZWN0IHg9IjQ2IiB5PSI3NiIgd2lkdGg9IjE2NCIgaGVpZ2h0PSIxNDQiIHJ4PSIwIiBmaWxsPSIjMjQzRTMyIiBzdHJva2U9IiNCQ0ExNkMiIHN0cm9rZS13aWR0aD0iNCIvPjxyZWN0IHg9IjExOSIgeT0iNzYiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNDQiIHJ4PSIwIiBmaWxsPSIjQkNBMTZDIi8+PHJlY3QgeD0iNDYiIHk9IjEyOCIgd2lkdGg9IjE2NCIgaGVpZ2h0PSIxOCIgcng9IjAiIGZpbGw9IiNCQ0ExNkMiLz48L3N2Zz4=", "gift-hell": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBhdGggZD0iTTEyOCA3NSBDODggNjUgNjUgMjggOTQgMjggUTExNCAyOSAxMjggNzUgQzE2OCA2NSAxOTEgMjggMTYyIDI4IFExNDIgMjkgMTI4IDc1IiBmaWxsPSJub25lIiBzdHJva2U9IiNCQ0ExNkMiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxyZWN0IHg9IjQ2IiB5PSI3NiIgd2lkdGg9IjE2NCIgaGVpZ2h0PSIxNDQiIHJ4PSIwIiBmaWxsPSIjNzkxRjJCIiBzdHJva2U9IiNCQ0ExNkMiIHN0cm9rZS13aWR0aD0iNCIvPjxyZWN0IHg9IjExOSIgeT0iNzYiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNDQiIHJ4PSIwIiBmaWxsPSIjQkNBMTZDIi8+PHJlY3QgeD0iNDYiIHk9IjEyOCIgd2lkdGg9IjE2NCIgaGVpZ2h0PSIxOCIgcng9IjAiIGZpbGw9IiNCQ0ExNkMiLz48L3N2Zz4=", "gift-open": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSI0OCwxMjUgMTI4LDE1MCAyMDgsMTI1IDIwOCwyMjIgNDgsMjIyIiBmaWxsPSIjNzkxRjJCIiBzdHJva2U9IiNCQ0ExNkMiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iNDgsMTI1IDIzLDkxIDEwMSwxMDkgMTI4LDE1MCAxNTUsMTA5IDIzMyw5MSAyMDgsMTI1IDEyOCwxNTAiIGZpbGw9IiNCQ0ExNkMiLz48cGF0aCBkPSJNMTI4IDMwIFY1NiBNODAgNDIgTDk1IDYzIE0xNzYgNDIgTDE2MSA2MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQkNBMTZDIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48L3N2Zz4=", "card-number": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODkiIGhlaWdodD0iMjY0IiB2aWV3Qm94PSIwIDAgMTg5IDI2NCI+PHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9IjE3NyIgaGVpZ2h0PSIyNTIiIHJ4PSI3IiBmaWxsPSIjRTNERUQyIiBzdHJva2U9IiNCQ0ExNkMiIHN0cm9rZS13aWR0aD0iNCIvPjx0ZXh0IHg9Ijk0LjUiIHk9IjE3NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlRpbWVzIE5ldyBSb21hbiwgTm90byBTZXJpZiBDSksgVEMsIFNvbmd0aSBUQywgUE1pbmdMaVUsIHNlcmlmIiBmb250LXNpemU9IjEyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEyMTkxNiI+NzwvdGV4dD48L3N2Zz4=", "card-back": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODkiIGhlaWdodD0iMjY0IiB2aWV3Qm94PSIwIDAgMTg5IDI2NCI+PHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9IjE3NyIgaGVpZ2h0PSIyNTIiIHJ4PSI3IiBmaWxsPSIjMTIxOTE2IiBzdHJva2U9IiNCQ0ExNkMiIHN0cm9rZS13aWR0aD0iNSIvPjxwb2x5Z29uIHBvaW50cz0iOTQuNSw3NiAxMzUsMTMyIDk0LjUsMTg4IDU0LDEzMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQkNBMTZDIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=", "piece": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PGNpcmNsZSBjeD0iMTI4IiBjeT0iMTI4IiByPSI5NCIgZmlsbD0iI0JDQTE2QyIvPjxjaXJjbGUgY3g9IjEyOCIgY3k9IjEyOCIgcj0iNzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzgwNjYzRCIgc3Ryb2tlLXdpZHRoPSI3Ii8+PHBvbHlnb24gcG9pbnRzPSIxMjgsNjggMTQ1LDExMSAxODgsMTI4IDE0NSwxNDUgMTI4LDE4OCAxMTEsMTQ1IDY4LDEyOCAxMTEsMTExIiBmaWxsPSIjODA2NjNEIi8+PC9zdmc+", "secret-envelope": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHJlY3QgeD0iMjQiIHk9IjY0IiB3aWR0aD0iMjA4IiBoZWlnaHQ9IjEzMiIgcng9IjQiIGZpbGw9IiNFM0RFRDIiIHN0cm9rZT0iI0JDQTE2QyIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHBhdGggZD0iTTI2IDY1IEwxMjggMTQxIEwyMzAgNjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk2N0M0QSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PGNpcmNsZSBjeD0iMTI4IiBjeT0iMTQxIiByPSIxOSIgZmlsbD0iIzc5MUYyQiIvPjwvc3ZnPg==", "answer-sheet": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHJlY3QgeD0iNDAiIHk9IjE1IiB3aWR0aD0iMTc2IiBoZWlnaHQ9IjIyNiIgcng9IjUiIGZpbGw9IiNFM0RFRDIiIHN0cm9rZT0iI0JDQTE2QyIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHRleHQgeD0iMTI4IiB5PSI3NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlRpbWVzIE5ldyBSb21hbiwgTm90byBTZXJpZiBDSksgVEMsIFNvbmd0aSBUQywgUE1pbmdMaVUsIHNlcmlmIiBmb250LXNpemU9IjQzIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTIxOTE2Ij5BIC8gQjwvdGV4dD48cGF0aCBkPSJNNjQgMTAwIEgxOTIgTTY0IDE2NCBIMTkyIE02NCAyMDEgSDE5MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTY3QzRBIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48dGV4dCB4PSIxMjgiIHk9IjE0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlRpbWVzIE5ldyBSb21hbiwgTm90byBTZXJpZiBDSksgVEMsIFNvbmd0aSBUQywgUE1pbmdMaVUsIHNlcmlmIiBmb250LXNpemU9IjMxIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTIxOTE2Ij4kIDEsMjAwPC90ZXh0Pjwvc3ZnPg==", "gift-tag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSIzOCw2OCAyMjYsNjggMjI2LDE4OCAzOCwxODggMTIsMTI4IiBmaWxsPSIjRTNERUQyIiBzdHJva2U9IiNCQ0ExNkMiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjM5IiBjeT0iMTI4IiByPSI5IiBmaWxsPSIjMTIxOTE2Ii8+PHRleHQgeD0iMTM3IiB5PSIxMTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJUaW1lcyBOZXcgUm9tYW4sIE5vdG8gU2VyaWYgQ0pLIFRDLCBTb25ndGkgVEMsIFBNaW5nTGlVLCBzZXJpZiIgZm9udC1zaXplPSIzNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEyMTkxNiI+UDAxPC90ZXh0Pjx0ZXh0IHg9IjEzNyIgeT0iMTYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuLCBOb3RvIFNlcmlmIENKSyBUQywgU29uZ3RpIFRDLCBQTWluZ0xpVSwgc2VyaWYiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMjE5MTYiPiQgMSwyMDA8L3RleHQ+PC9zdmc+", "check": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBhdGggZD0iTTQzIDEyOCBMMTAyIDE4NiBMMjE0IDY1IiBmaWxsPSJub25lIiBzdHJva2U9IiMyNDNFMzIiIHN0cm9rZS13aWR0aD0iMjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCBkPSJNNDMgMTI4IEwxMDIgMTg2IEwyMTQgNjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0JDQTE2QyIgc3Ryb2tlLXdpZHRoPSIxNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjwvc3ZnPg==", "cross": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBhdGggZD0iTTY1IDY1IEwxOTEgMTkxIE0xOTEgNjUgTDY1IDE5MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzkxRjJCIiBzdHJva2Utd2lkdGg9IjI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggZD0iTTY1IDY1IEwxOTEgMTkxIE0xOTEgNjUgTDY1IDE5MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQUQ1MjYwIiBzdHJva2Utd2lkdGg9IjE1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PC9zdmc+", "selected": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSIxMjgsMTkgMjM3LDEyOCAxMjgsMjM3IDE5LDEyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQkNBMTZDIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+", "hourglass": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBhdGggZD0iTTY3IDI5IEgxODkgTTY3IDIyNyBIMTg5IiBmaWxsPSJub25lIiBzdHJva2U9IiNCQ0ExNkMiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCBkPSJNNzggMzUgUTc4IDkwIDEyOCAxMjggUTE3OCAxNjYgMTc4IDIyMSBNMTc4IDM1IFExNzggOTAgMTI4IDEyOCBRNzggMTY2IDc4IDIyMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQkNBMTZDIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cG9seWdvbiBwb2ludHM9Ijk1LDYzIDE2MSw2MyAxMjgsMTEyIiBmaWxsPSIjQkNBMTZDIi8+PHBvbHlnb24gcG9pbnRzPSIxMjgsMTUxIDkxLDIxMyAxNjUsMjEzIiBmaWxsPSIjQkNBMTZDIi8+PC9zdmc+", "arrow-one": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBhdGggZD0iTTI0IDEyOCBIMTg0IiBmaWxsPSJub25lIiBzdHJva2U9IiNCQ0ExNkMiIHN0cm9rZS13aWR0aD0iMTQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cG9seWdvbiBwb2ludHM9IjE3NCw5MiAyMzYsMTI4IDE3NCwxNjQiIGZpbGw9IiNCQ0ExNkMiLz48L3N2Zz4=", "arrow-swap": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBhdGggZD0iTTMwIDk1IEgxODMgTTIyNiAxNjEgSDczIiBmaWxsPSJub25lIiBzdHJva2U9IiNCQ0ExNkMiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cG9seWdvbiBwb2ludHM9IjE3NSw2OCAyMzAsOTUgMTc1LDEyMiIgZmlsbD0iI0JDQTE2QyIvPjxwb2x5Z29uIHBvaW50cz0iODEsMTM0IDI2LDE2MSA4MSwxODgiIGZpbGw9IiNCQ0ExNkMiLz48L3N2Zz4=", "arrow-candidate": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBhdGggZD0iTTI0IDE3NSBRMTEwIDQxIDE5MyAxMDciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0JDQTE2QyIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxMiAxOCIvPjxwb2x5Z29uIHBvaW50cz0iMTcxLDgyIDIzMSwxMzcgMTYyLDEzMyIgZmlsbD0iI0JDQTE2QyIvPjwvc3ZnPg==", "firewall": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBhdGggZD0iTTEyOSAzNiBWMjIwIiBmaWxsPSJub25lIiBzdHJva2U9IiNCQ0ExNkMiIHN0cm9rZS13aWR0aD0iMTQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCBkPSJNMjQgMTI4IEg4NyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQkNBMTZDIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBvbHlnb24gcG9pbnRzPSI4MCwxMDUgMTE0LDEyOCA4MCwxNTEiIGZpbGw9IiNCQ0ExNkMiLz48cGF0aCBkPSJNMTcwIDEwNSBMMjE2IDE1MSBNMjE2IDEwNSBMMTcwIDE1MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzkxRjJCIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PC9zdmc+", "section-title": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iODQiIHZpZXdCb3g9IjAgMCAzMjAgODQiPjxwb2x5Z29uIHBvaW50cz0iMjYsNSAyOTQsNSAzMTUsNDIgMjk0LDc5IDI2LDc5IDUsNDIiIGZpbGw9IiMyNDNFMzIiIHN0cm9rZT0iI0JDQTE2QyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHRleHQgeD0iMTYwIiB5PSI1MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlRpbWVzIE5ldyBSb21hbiwgTm90byBTZXJpZiBDSksgVEMsIFNvbmd0aSBUQywgUE1pbmdMaVUsIHNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjRTNERUQyIj5NQVRDSCAwMTwvdGV4dD48L3N2Zz4=", "nameplate": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iNzQiIHZpZXdCb3g9IjAgMCAzMjAgNzQiPjxyZWN0IHg9IjUiIHk9IjUiIHdpZHRoPSIzMTAiIGhlaWdodD0iNjQiIHJ4PSIyIiBmaWxsPSIjMTIxOTE2IiBzdHJva2U9IiNCQ0ExNkMiIHN0cm9rZS13aWR0aD0iMyIvPjx0ZXh0IHg9IjE2MCIgeT0iNDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJUaW1lcyBOZXcgUm9tYW4sIE5vdG8gU2VyaWYgQ0pLIFRDLCBTb25ndGkgVEMsIFBNaW5nTGlVLCBzZXJpZiIgZm9udC1zaXplPSIyOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI0UzREVEMiI+UExBWUVSIDAxPC90ZXh0Pjwvc3ZnPg==", "number-badge": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+PHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjEwOCIgcng9IjUiIGZpbGw9IiMyNDNFMzIiIHN0cm9rZT0iI0JDQTE2QyIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHRleHQgeD0iNjQiIHk9IjgyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuLCBOb3RvIFNlcmlmIENKSyBUQywgU29uZ3RpIFRDLCBQTWluZ0xpVSwgc2VyaWYiIGZvbnQtc2l6ZT0iNTQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNFM0RFRDIiPjAxPC90ZXh0Pjwvc3ZnPg=="};
+const ASSETS = {"player-01":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSIxMjgsMzIgMTc0LDgwIDEyOCwxMjggODIsODAiIGZpbGw9IiNERkMxQTAiLz48cG9seWdvbiBwb2ludHM9IjEyOCwzMiAxNzQsODAgMTUwLDcxIDExOSw5OCA4Miw4MCIgZmlsbD0iIzE5MUIxOSIvPjxwb2x5Z29uIHBvaW50cz0iNDksMTM5IDIwNywxMzkgMTI4LDIzNyIgZmlsbD0iIzI0M0UzMiIvPjxwb2x5Z29uIHBvaW50cz0iMTAxLDEzOSAxNTUsMTM5IDEyOCwxNjYiIGZpbGw9IiNCQ0ExNkMiLz48L3N2Zz4=","player-02":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSIxMjgsMzIgMTc0LDgwIDEyOCwxMjggODIsODAiIGZpbGw9IiNERkMxQTAiLz48cG9seWdvbiBwb2ludHM9IjEyOCwzMiAxNzQsODAgMTYwLDkyIDEyOCw1OCA5Niw5MiA4Miw4MCIgZmlsbD0iIzE5MUIxOSIvPjxwb2x5Z29uIHBvaW50cz0iNDksMTM5IDIwNywxMzkgMTI4LDIzNyIgZmlsbD0iIzI0M0UzMiIvPjxwb2x5Z29uIHBvaW50cz0iMTAxLDEzOSAxNTUsMTM5IDEyOCwxNjYiIGZpbGw9IiNCQ0ExNkMiLz48L3N2Zz4=","player-03":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSIxMjgsMzIgMTc0LDgwIDEyOCwxMjggODIsODAiIGZpbGw9IiNERkMxQTAiLz48cG9seWdvbiBwb2ludHM9IjgyLDgwIDczLDU5IDg1LDM4IDEwNiw0MCAxMjgsMjQgMTUxLDM5IDE3MiwzNiAxODMsNTkgMTc0LDgwIDE1Myw2OCAxMjgsODIgMTAzLDY4IiBmaWxsPSIjMTkxQjE5Ii8+PHBvbHlnb24gcG9pbnRzPSI0OSwxMzkgMjA3LDEzOSAxMjgsMjM3IiBmaWxsPSIjMjQzRTMyIi8+PHBvbHlnb24gcG9pbnRzPSIxMDEsMTM5IDE1NSwxMzkgMTI4LDE2NiIgZmlsbD0iI0JDQTE2QyIvPjwvc3ZnPg==","player-04":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSI4Niw3NSA3MiwxMDUgODEsMTIxIDczLDEzNyA4MiwxNTMgOTUsMTM4IDg4LDEyMSA5OSwxMDEiIGZpbGw9IiMxOTFCMTkiLz48cG9seWdvbiBwb2ludHM9IjE3MCw3NSAxODQsMTA1IDE3NSwxMjEgMTgzLDEzNyAxNzQsMTUzIDE2MSwxMzggMTY4LDEyMSAxNTcsMTAxIiBmaWxsPSIjMTkxQjE5Ii8+PHBvbHlnb24gcG9pbnRzPSIxMjgsMzIgMTc0LDgwIDEyOCwxMjggODIsODAiIGZpbGw9IiNERkMxQTAiLz48cG9seWdvbiBwb2ludHM9IjEyOCwzMiAxNzQsODAgMTYwLDgzIDEyOCw1OCA5Niw4MyA4Miw4MCIgZmlsbD0iIzE5MUIxOSIvPjxwb2x5Z29uIHBvaW50cz0iNDksMTM5IDIwNywxMzkgMTI4LDIzNyIgZmlsbD0iIzI0M0UzMiIvPjxwb2x5Z29uIHBvaW50cz0iMTAxLDEzOSAxNTUsMTM5IDEyOCwxNjYiIGZpbGw9IiNCQ0ExNkMiLz48L3N2Zz4=","player-05":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSI4Nyw2OCA2NywxMzQgMTA1LDEzNCAxMjgsODcgMTUxLDEzNCAxODksMTM0IDE2OSw2OCIgZmlsbD0iIzE5MUIxOSIvPjxwb2x5Z29uIHBvaW50cz0iMTI4LDMyIDE3NCw4MCAxMjgsMTI4IDgyLDgwIiBmaWxsPSIjREZDMUEwIi8+PHBvbHlnb24gcG9pbnRzPSIxMjgsMzIgMTc0LDgwIDE1Nyw3NCAxMjgsNjcgOTksNzQgODIsODAiIGZpbGw9IiMxOTFCMTkiLz48cG9seWdvbiBwb2ludHM9IjQ5LDEzOSAyMDcsMTM5IDEyOCwyMzciIGZpbGw9IiMyNDNFMzIiLz48cG9seWdvbiBwb2ludHM9IjEwMSwxMzkgMTU1LDEzOSAxMjgsMTY2IiBmaWxsPSIjQkNBMTZDIi8+PC9zdmc+","player-06":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSIxNTksNTggMTg0LDg2IDE5NSwxNTIgMTUwLDE0MiAxNDYsOTAiIGZpbGw9IiMxOTFCMTkiLz48cG9seWdvbiBwb2ludHM9IjEyOCwzMiAxNzQsODAgMTI4LDEyOCA4Miw4MCIgZmlsbD0iI0RGQzFBMCIvPjxwb2x5Z29uIHBvaW50cz0iMTI4LDMyIDE3NCw4MCAxNTgsOTAgMTI2LDU4IDk2LDg3IDgyLDgwIiBmaWxsPSIjMTkxQjE5Ii8+PHBvbHlnb24gcG9pbnRzPSI0OSwxMzkgMjA3LDEzOSAxMjgsMjM3IiBmaWxsPSIjMjQzRTMyIi8+PHBvbHlnb24gcG9pbnRzPSIxMDEsMTM5IDE1NSwxMzkgMTI4LDE2NiIgZmlsbD0iI0JDQTE2QyIvPjwvc3ZnPg==","player-07":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSIxMjgsMzIgMTc0LDgwIDEyOCwxMjggODIsODAiIGZpbGw9IiNERkMxQTAiLz48cG9seWdvbiBwb2ludHM9IjgyLDc2IDkwLDQ3IDExNSwyOCAxNDgsMzIgMTcxLDU0IDE3NCw3NiAxOTgsNzggMTk4LDg3IDgyLDg3IiBmaWxsPSIjMTkxQjE5Ii8+PHJlY3QgeD0iMTQ1IiB5PSI1MCIgd2lkdGg9IjE1IiBoZWlnaHQ9IjciIHJ4PSIwIiBmaWxsPSIjQkNBMTZDIi8+PHBvbHlnb24gcG9pbnRzPSI0OSwxMzkgMjA3LDEzOSAxMjgsMjM3IiBmaWxsPSIjMjQzRTMyIi8+PHBvbHlnb24gcG9pbnRzPSIxMDEsMTM5IDE1NSwxMzkgMTI4LDE2NiIgZmlsbD0iI0JDQTE2QyIvPjwvc3ZnPg==","player-08":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSIxNTQsNDggMTg2LDI4IDIwNSw0MiAyMDEsODcgMTczLDEwMCAxNTksNzYiIGZpbGw9IiMxOTFCMTkiLz48cG9seWdvbiBwb2ludHM9IjEyOCwzMiAxNzQsODAgMTI4LDEyOCA4Miw4MCIgZmlsbD0iI0RGQzFBMCIvPjxwb2x5Z29uIHBvaW50cz0iMTI4LDMyIDE3NCw4MCAxNTUsNzAgMTI4LDUzIDEwMSw3MCA4Miw4MCIgZmlsbD0iIzE5MUIxOSIvPjxwb2x5Z29uIHBvaW50cz0iNDksMTM5IDIwNywxMzkgMTI4LDIzNyIgZmlsbD0iIzI0M0UzMiIvPjxwb2x5Z29uIHBvaW50cz0iMTAxLDEzOSAxNTUsMTM5IDEyOCwxNjYiIGZpbGw9IiNCQ0ExNkMiLz48L3N2Zz4=","player-09":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PGNpcmNsZSBjeD0iMTI4IiBjeT0iMjgiIHI9IjIyIiBmaWxsPSIjMTkxQjE5Ii8+PHBvbHlnb24gcG9pbnRzPSIxMjgsMzIgMTc0LDgwIDEyOCwxMjggODIsODAiIGZpbGw9IiNERkMxQTAiLz48cG9seWdvbiBwb2ludHM9IjEyOCwzMiAxNzQsODAgMTYwLDc3IDEyOCw1NyA5Niw3NyA4Miw4MCIgZmlsbD0iIzE5MUIxOSIvPjxwb2x5Z29uIHBvaW50cz0iNDksMTM5IDIwNywxMzkgMTI4LDIzNyIgZmlsbD0iIzI0M0UzMiIvPjxwb2x5Z29uIHBvaW50cz0iMTAxLDEzOSAxNTUsMTM5IDEyOCwxNjYiIGZpbGw9IiNCQ0ExNkMiLz48L3N2Zz4=","player-10":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSI4NCw2NyA2NCwxNTggMTAyLDE0NSAxMTYsODggMTQwLDg4IDE1NCwxNDUgMTkyLDE1OCAxNzIsNjciIGZpbGw9IiMxOTFCMTkiLz48cG9seWdvbiBwb2ludHM9IjEyOCwzMiAxNzQsODAgMTI4LDEyOCA4Miw4MCIgZmlsbD0iI0RGQzFBMCIvPjxwb2x5Z29uIHBvaW50cz0iMTI4LDMyIDE3NCw4MCAxNjIsOTYgMTI4LDU0IDk0LDk2IDgyLDgwIiBmaWxsPSIjMTkxQjE5Ii8+PHBvbHlnb24gcG9pbnRzPSI0OSwxMzkgMjA3LDEzOSAxMjgsMjM3IiBmaWxsPSIjMjQzRTMyIi8+PHBvbHlnb24gcG9pbnRzPSIxMDEsMTM5IDE1NSwxMzkgMTI4LDE2NiIgZmlsbD0iI0JDQTE2QyIvPjwvc3ZnPg==","player-11":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBvbHlnb24gcG9pbnRzPSIxMjgsMzIgMTc0LDgwIDEyOCwxMjggODIsODAiIGZpbGw9IiNERkMxQTAiLz48cG9seWdvbiBwb2ludHM9IjEyOCwzMiAxNzQsODAgMTUwLDcyIDEyOCw1NyAxMDYsNzIgODIsODAiIGZpbGw9IiMxOTFCMTkiLz48cmVjdCB4PSI5NCIgeT0iNzciIHdpZHRoPSIyNyIgaGVpZ2h0PSIyMSIgcng9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMTkxNiIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHJlY3QgeD0iMTM1IiB5PSI3NyIgd2lkdGg9IjI3IiBoZWlnaHQ9IjIxIiByeD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIxOTE2IiBzdHJva2Utd2lkdGg9IjUiLz48cGF0aCBkPSJNMTIxIDg2IEgxMzUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMTkxNiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBvbHlnb24gcG9pbnRzPSI0OSwxMzkgMjA3LDEzOSAxMjgsMjM3IiBmaWxsPSIjMjQzRTMyIi8+PHBvbHlnb24gcG9pbnRzPSIxMDEsMTM5IDE1NSwxMzkgMTI4LDE2NiIgZmlsbD0iI0JDQTE2QyIvPjwvc3ZnPg==","gift-hell":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBhdGggZD0iTTEyOCA3NSBDODggNjUgNjUgMjggOTQgMjggUTExNCAyOSAxMjggNzUgQzE2OCA2NSAxOTEgMjggMTYyIDI4IFExNDIgMjkgMTI4IDc1IiBmaWxsPSJub25lIiBzdHJva2U9IiNCQ0ExNkMiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxyZWN0IHg9IjQ2IiB5PSI3NiIgd2lkdGg9IjE2NCIgaGVpZ2h0PSIxNDQiIHJ4PSIwIiBmaWxsPSIjNzkxRjJCIiBzdHJva2U9IiNCQ0ExNkMiIHN0cm9rZS13aWR0aD0iNCIvPjxyZWN0IHg9IjExOSIgeT0iNzYiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNDQiIHJ4PSIwIiBmaWxsPSIjQkNBMTZDIi8+PHJlY3QgeD0iNDYiIHk9IjEyOCIgd2lkdGg9IjE2NCIgaGVpZ2h0PSIxOCIgcng9IjAiIGZpbGw9IiNCQ0ExNkMiLz48L3N2Zz4=","card-back":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODkiIGhlaWdodD0iMjY0IiB2aWV3Qm94PSIwIDAgMTg5IDI2NCI+PHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9IjE3NyIgaGVpZ2h0PSIyNTIiIHJ4PSI3IiBmaWxsPSIjMTIxOTE2IiBzdHJva2U9IiNCQ0ExNkMiIHN0cm9rZS13aWR0aD0iNSIvPjxwb2x5Z29uIHBvaW50cz0iOTQuNSw3NiAxMzUsMTMyIDk0LjUsMTg4IDU0LDEzMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQkNBMTZDIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="};
 
 const DEFAULT_NAMES = [
   '01 主持人','02 小安','03 阿傑','04 琪琪','05 大衛','06 琳達',
@@ -546,6 +515,7 @@ const SAMPLE_HELL = [
 
 const $ = id => document.getElementById(id);
 const deepCopy = o => JSON.parse(JSON.stringify(o));
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad = n => String(n).padStart(2, '0');
 const avaSrc = idx => ASSETS['player-' + pad(idx + 1)];
 const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
@@ -553,14 +523,16 @@ const pickRand = arr => arr[Math.floor(Math.random() * arr.length)];
 
 let state = null;
 let historyStack = [];
-let godMode = true;
+let godMode = false;
 let activeSideTab = 'players';
 let timerSec = 60;
 let timerInterval = null;
+let lastRenderedPhase = "";
 
 function showToast(msg){
   const wrap = $('toastWrap');
   if(!wrap) return;
+  wrap.replaceChildren();
   const el = document.createElement('div');
   el.className = 'toast';
   el.textContent = msg;
@@ -569,9 +541,7 @@ function showToast(msg){
   setTimeout(() => el.remove(), 2400);
 }
 
-/* ==========================================================================
-   INITIAL STATE FACTORY
-   ========================================================================== */
+
 function createFreshState(customPlayers){
   const players = [];
   for(let i = 0; i < 11; i++){
@@ -617,6 +587,7 @@ function createFreshState(customPlayers){
     m2TiedMax: [],
     m2BlindBids: {},
     m2TiedBlind: [],
+    m2DuelDraws: [],
     m2Winner: null,
     m2RankOrder: [],
     m2PasserRank: null,
@@ -632,6 +603,9 @@ function createFreshState(customPlayers){
     finalLegalTargets: [],
     finalYesCount: 0,
     finalInjectedBug: false,
+    finalAttempts: [],
+    finalStartTokens: 0,
+    finalStartHeld: [],
     finalAction: null,
     finalSnipeTarget: null,
     finalSnipeSuccess: null,
@@ -662,9 +636,7 @@ function addLog(tag, msg, type = 'normal'){
   state.logs.unshift({ time, tag, msg, type });
 }
 
-/* ==========================================================================
-   V7.1 REAL-TIME INVARIANT AUDITOR
-   ========================================================================== */
+
 function runInvariantAudit(st = state){
   const errors = [];
   const warnings = [];
@@ -676,6 +648,7 @@ function runInvariantAudit(st = state){
     }
   }
 
+  if(ps.reduce((sum,p)=>sum+p.tokens,0)+st.burnedTokens>176) errors.push('累計發放超過理論上限 176 枚');
   const hHeld = ps.filter(p => p.heldHeaven !== null).map(p => p.heldHeaven);
   const hUnpresented = ps.filter(p => !p.m1Presented).map(p => p.id);
   const hInFlight = (st.stage === 'm1' && st.m1Speaker !== null && (st.m1Phase === 'assign_heaven' || st.m1Phase === 'rps_bid')) ? [st.m1Speaker] : [];
@@ -713,7 +686,7 @@ function runInvariantAudit(st = state){
 
   for(const p of ps){
     const allCards = [...p.hand, ...p.discard.map(d => d.card)];
-    if(allCards.length !== 11 || new Set(allCards).size !== 11){
+    if(allCards.length !== 11 || new Set(allCards).size !== 11 || allCards.some(c=>!Number.isInteger(c)||c<1||c>11)){
       errors.push(`${p.name} 數字牌總數異常（手牌 ${p.hand.length} + 棄牌 ${p.discard.length}）`);
     }
   }
@@ -739,9 +712,7 @@ function runInvariantAudit(st = state){
   return { errors, warnings };
 }
 
-/* ==========================================================================
-   PURE RULE HELPERS
-   ========================================================================== */
+
 function getM1EligibleSpeakers(st = state){
   const rem = st.players.filter(p => !p.m1Presented);
   if(st.m1Round === 1) return rem;
@@ -776,7 +747,9 @@ function getChainState(st = state){
     }
   }
   const candidates = [];
-  for(let i = r + 1; i <= fw; i++) candidates.push(i);
+  for(let i = r + 1; i < order.length; i++) {
+    if(st.players[order[i]].heldHell === null || (fw !== -1 && i < fw)) candidates.push(i);
+  }
   let legal = candidates.filter(idx => order[idx] !== giftOwner);
   let isExc = false;
   if(legal.length === 0 && fw !== -1){
@@ -801,9 +774,7 @@ function computeFinalLegalTargets(st = state){
   ).map(p => p.id);
 }
 
-/* ==========================================================================
-   TIMER HELPERS
-   ========================================================================== */
+
 function stopTimer(){
   if(timerInterval){ clearInterval(timerInterval); timerInterval = null; }
 }
@@ -837,9 +808,7 @@ function toggleTimer(){
   }
 }
 
-/* ==========================================================================
-   MATCH 01 ACTIONS
-   ========================================================================== */
+
 function startMatch1FromSetup(){
   pushSnapshot();
   for(let i = 0; i < 11; i++){
@@ -847,10 +816,10 @@ function startMatch1FromSetup(){
     const hn = $('set-hname-' + i);
     const hp = $('set-hprice-' + i);
     const ln = $('set-lname-' + i);
-    if(nm) state.players[i].name = nm.value.trim() || DEFAULT_NAMES[i];
-    if(hn) state.players[i].heavenName = hn.value.trim() || SAMPLE_HEAVEN[i];
+    if(nm) state.players[i].name = esc(nm.value.trim()) || DEFAULT_NAMES[i];
+    if(hn) state.players[i].heavenName = esc(hn.value.trim()) || SAMPLE_HEAVEN[i];
     if(hp) state.players[i].heavenPrice = Math.max(100, parseInt(hp.value, 10) || 1200);
-    if(ln) state.players[i].hellName = ln.value.trim() || SAMPLE_HELL[i];
+    if(ln) state.players[i].hellName = esc(ln.value.trim()) || SAMPLE_HELL[i];
   }
   state.stage = 'm1';
   state.m1Round = 1;
@@ -981,13 +950,11 @@ function confirmM1Assign(chosenOwnerId){
   if(!state.m1AllWrong){
     const rewarded = [];
     for(const pid of state.m1CorrectBidders){
-      if(pid !== w.id){
-        state.players[pid].tokens += 1;
-        rewarded.push(state.players[pid].name);
-      }
+      state.players[pid].tokens += 1;
+      rewarded.push(state.players[pid].name);
     }
     if(rewarded.length){
-      addLog(`M1 R${state.m1Round} 代幣`, `猜對未得標 +1 枚：${rewarded.join('、')}（得標者 ${w.name} 獲 0 枚）。`);
+      addLog(`M1 R${state.m1Round} 代幣`, `猜對者（含得標者）各 +1 枚：${rewarded.join('、')}。`);
     }
   }
 
@@ -1046,28 +1013,33 @@ function confirmM1SettlePick(chosenOwnerId){
   renderAll();
 }
 
+function rule9Partners(st = state){
+  const held = st.players.filter(p => p.heldHeaven !== null);
+  const min = Math.min(...held.map(p=>p.tokens));
+  return held.filter(p=>p.tokens===min);
+}
 function confirmM1SettleForcedSwap(partnerId){
+  if(!rule9Partners().some(p=>p.id===partnerId)) return;
   pushSnapshot();
   const p = state.players[state.m1SettleCurrent];
   const partner = state.players[partnerId];
   const ownGift = state.heavenPool.pop();
   p.heldHeaven = partner.heldHeaven;
   partner.heldHeaven = ownGift;
-  addLog('M1 結算防自拿', `⚠️ 觸發第 9 條強制交換：${p.name} 僅剩自己禮物，公開抽籤與 ${partner.name} 交換完成！`, 'warn');
+  addLog('M1 結算防自拿', `⚠️ 觸發第 9 條強制交換：${p.name} 僅剩自己禮物，與最低代幣合法持禮者 ${partner.name} 交換完成！`, 'warn');
   prepareM1SettleNext();
   renderAll();
 }
 
-/* ==========================================================================
-   MATCH 02 ACTIONS
-   ========================================================================== */
+
 function enterMatch2(){
   state.stage = 'm2';
+  state.players.forEach(p=>p.tokens += 6);
   state.m2Round = 1;
   state.m2Phase = 'pick_presenter';
   state.m2Speaker = null;
   state.m2PrevOwner = null;
-  addLog('進入 MATCH 02', '地獄大逃殺開始！全員發放 1–11 數字牌，保留上半場代幣。', 'hell');
+  addLog('進入 MATCH 02', '地獄大逃殺開始！全員發放 1–11 數字牌，保留上半場代幣，每人額外發放 6 枚（共 66 枚）。', 'hell');
   showToast('🔥 進入 MATCH 02 地獄大逃殺！');
 }
 
@@ -1076,6 +1048,7 @@ function selectM2Presenter(pid){
   state.m2Speaker = pid;
   state.m2Phase = 'play_cards';
   state.m2Cards = {};
+  state.m2DuelDraws=[];
   resetTimer(30);
   const srcText = state.m2Round === 1 ? '（上半場代幣最少者上台）' : `（由 ${state.players[state.m2PrevOwner].name} 點名上台）`;
   addLog(`M2 R${state.m2Round}`, `${state.players[pid].name} 上台開箱地獄壞禮「${state.players[pid].hellName}」${srcText}。`, 'hell');
@@ -1211,10 +1184,19 @@ function resolveBlindBids(){
   }
 }
 
-function resolveM2BidRps(winnerId){
+function drawDuel(ids){
+  const deck=Array.from({length:52},(_,i)=>i);
+  const draws=ids.map(id=>({id,card:deck.splice(randInt(0,deck.length-1),1)[0]}));
+  return draws.sort((a,b)=>b.card-a.card);
+}
+function duelLabel(card){return ['A','2','3','4','5','6','7','8','9','10','J','Q','K'][Math.floor(card/4)]+['♣','♦','♥','♠'][card%4];}
+function resolveM2BidRps(){
+  if(state.m2Phase!=='rps_m2_bid') return;
   pushSnapshot();
-  addLog(`M2 R${state.m2Round} 暗標猜拳`, `同額暗標猜拳由 ${state.players[winnerId].name} 勝出得標（第 13 條）。`, 'hell');
-  beginM2Chain(winnerId);
+  const draws=drawDuel(state.m2TiedBlind);
+  state.m2DuelDraws=draws;
+  addLog(`M2 R${state.m2Round} 命運決鬥`, `${draws.map(d=>state.players[d.id].name+' '+duelLabel(d.card)).join('、')}；${state.players[draws[0].id].name} 得標。`, 'hell');
+  beginM2Chain(draws[0].id);
 }
 
 function beginM2Chain(winnerId){
@@ -1337,9 +1319,7 @@ function resolveRule20CyclicSwap(){
   renderAll();
 }
 
-/* ==========================================================================
-   FINAL MATCH ACTIONS
-   ========================================================================== */
+
 function enterFinalMatch(){
   pushSnapshot();
   state.stage = 'final';
@@ -1354,6 +1334,9 @@ function enterFinalMatch(){
   });
   state.finalLegalTargets = computeFinalLegalTargets();
   state.finalInjectedBug = false;
+  state.finalAttempts = [];
+  state.finalStartTokens = giftless.tokens;
+  state.finalStartHeld = state.players.map(p=>p.heldHell);
   state.finalAction = null;
   state.finalSnipeTarget = null;
   state.finalSnipeSuccess = null;
@@ -1378,6 +1361,7 @@ function revealFinalHint(){
 }
 
 function executeFinalAccept(){
+  if(state.finalPhase!=='decide' || state.finalAttempts.length) return;
   if(state.finalOwner === state.finalSniper){
     alert('違反第 26 條：最後一份壞禮是無禮者自己帶來的，禁止直接接受！');
     return;
@@ -1389,32 +1373,54 @@ function executeFinalAccept(){
   renderAll();
 }
 
+function remainingSnipeTargets(st=state){return st.finalLegalTargets.filter(id=>!st.finalAttempts.some(a=>a.target===id));}
 function executeFinalSnipe(targetId){
-  if(!state.finalLegalTargets.includes(targetId)){
-    alert('違反第 23 條：非合法狙擊目標！');
-    return;
-  }
+  if(state.finalPhase!=='decide' || !remainingSnipeTargets().includes(targetId) || state.finalSnipeSuccess) return;
+  if(state.finalOwner===state.finalSniper && state.finalYesCount===0) return;
+  const sniper=state.players[state.finalSniper];
+  const cost=state.finalAttempts.length ? 5 : 0;
+  if(sniper.tokens<cost) return;
   pushSnapshot();
-  const sCard = state.finalShowdownCards[state.finalSniper];
-  const tCard = state.finalShowdownCards[targetId];
-  state.finalAction = 'snipe';
-  state.finalSnipeTarget = targetId;
-  state.finalSnipeSuccess = (sCard > tCard);
-  state.finalPhase = 'verify';
-  addLog(
-    '終局選擇 B｜發動狙擊',
-    `${state.players[state.finalSniper].name} [${sCard}] 狙擊 ${state.players[targetId].name} [${tCard}] → ${state.finalSnipeSuccess ? '狙擊成功！' : '狙擊失敗！'} 進入第 27 條公開驗證。`,
-    state.finalSnipeSuccess ? 'final' : 'warn'
-  );
+  sniper.tokens-=cost; state.burnedTokens+=cost;
+  const sCard=state.finalShowdownCards[sniper.id], tCard=state.finalShowdownCards[targetId];
+  const success=sCard>tCard;
+  state.finalAttempts.push({target:targetId,cost,success,sCard,tCard});
+  state.finalAction='snipe'; state.finalSnipeTarget=targetId; state.finalSnipeSuccess=success;
+  addLog('終局狙擊 #'+state.finalAttempts.length, `${cost? '先支付 5 枚；':'首次免費；'}${sniper.name} [${sCard}] → ${state.players[targetId].name} [${tCard}]：${success?'成功':'失敗'}。餘 ${sniper.tokens} 枚。`,success?'final':'warn');
+  if(success || sniper.tokens<5 || !remainingSnipeTargets().length){state.finalPhase='verify';}
   renderAll();
 }
-
 function executeRule26DirectDraw(){
-  pushSnapshot();
-  state.finalAction = 'rule26_draw';
-  state.finalPhase = 'verify';
-  addLog('終局第 26 條', `最後一份壞禮為無禮者自帶且無可勝目標（YES = 0），進入第 27 條驗證並觸發公開抽籤交換！`, 'warn');
-  renderAll();
+  if(state.finalPhase!=='decide' || state.finalOwner!==state.finalSniper || (state.finalYesCount>0 && !state.finalAttempts.length)) return;
+  pushSnapshot(); state.finalAction=state.finalAttempts.length?'snipe':'rule26_draw'; state.finalPhase='verify';
+  addLog('終局第 26 條','自帶最後壞禮，依原始合法目標公開抽籤交換。','warn'); renderAll();
+}
+function stopFinalSnipe(){
+  if(state.finalPhase!=='decide' || !state.finalAttempts.length || state.finalSnipeSuccess) return;
+  pushSnapshot(); state.finalPhase='verify'; addLog('終局','主動停止追加狙擊，進入公開驗證。','final'); renderAll();
+}
+function finalVerification(st=state){
+  const errors=[];
+  const sniper=st.players[st.finalSniper];
+  for(const p of st.players){
+    const cards=[...p.hand,...p.discard.map(d=>d.card)].sort((a,b)=>a-b);
+    if(cards.length!==11 || !cards.every((c,i)=>c===i+1)) errors.push(p.name+' 牌組異常');
+    if(p.hand.length!==(p.id===st.finalOwner?1:2) || st.finalShowdownCards[p.id]!==computeShowdownCard(p)) errors.push(p.name+' 決戰牌異常');
+  }
+  const original=st.players.filter(p=>st.finalStartHeld[p.id]!==null && st.finalStartHeld[p.id]!==st.finalSniper && p.id!==st.finalOwner).map(p=>p.id);
+  if(JSON.stringify(original)!==JSON.stringify(st.finalLegalTargets)) errors.push('合法目標清單異常');
+  const sc=st.finalShowdownCards[st.finalSniper];
+  if(original.filter(id=>st.finalShowdownCards[id]<sc).length!==st.finalYesCount) errors.push('匿名 YES 總數異常');
+  const seen=new Set(); let paid=0, won=false;
+  st.finalAttempts.forEach((a,i)=>{
+    if(!original.includes(a.target)||seen.has(a.target)||won) errors.push('狙擊順序或目標違規');
+    if(a.cost!==(i?5:0)) errors.push('追加代幣違規');
+    if(a.sCard!==sc||a.tCard!==st.finalShowdownCards[a.target]||a.success!==(sc>st.finalShowdownCards[a.target])) errors.push('狙擊結果異常');
+    paid+=a.cost; seen.add(a.target); won=a.success;
+  });
+  if(paid>st.finalStartTokens||sniper.tokens!==st.finalStartTokens-paid) errors.push('支付超額或餘額不符');
+  if(st.finalInjectedBug) errors.push('QA 模擬：影響終局結果的違規');
+  return errors;
 }
 
 function toggleInjectRule27Bug(){
@@ -1423,18 +1429,22 @@ function toggleInjectRule27Bug(){
 }
 
 function finalizeGameAfterVerify(forcedSwapPartnerId = null){
+  if(state.stage!=='final' || state.finalPhase!=='verify') return;
   pushSnapshot();
   const sniper = state.players[state.finalSniper];
   const fOwnerId = state.finalOwner;
   const selfFinal = (fOwnerId === sniper.id);
 
-  if(state.finalInjectedBug){
+  const verifyErrors=finalVerification();
+  if(verifyErrors.length){
+    addLog('第 27 條核對',verifyErrors.join('；'),'warn');
+    state.players.forEach(p=>p.heldHell=state.finalStartHeld[p.id]);
     if(state.finalAction === 'accept' && !selfFinal){
       sniper.heldHell = fOwnerId;
       state.finalSummary = `雖檢出他方手牌／匿名投票誤差，但依第 27 條：無禮者原本選擇直接收禮且合法，維持直接收禮結果。`;
       addLog('第 27 條驗證', state.finalSummary, 'warn');
     } else {
-      const drawId = forcedSwapPartnerId != null ? forcedSwapPartnerId : pickRand(state.finalLegalTargets);
+      const drawId = forcedSwapPartnerId != null && computeFinalLegalTargets().includes(forcedSwapPartnerId) ? forcedSwapPartnerId : pickRand(computeFinalLegalTargets());
       const partner = state.players[drawId];
       sniper.heldHell = partner.heldHell;
       partner.heldHell = fOwnerId;
@@ -1452,7 +1462,7 @@ function finalizeGameAfterVerify(forcedSwapPartnerId = null){
       target.heldHell = fOwnerId;
       state.finalSummary = `🎯 狙擊成功！${sniper.name} 搶走 ${target.name} 的「${state.players[sniper.heldHell].hellName}」，${target.name} 接下第 11 份壞禮。`;
     } else if(selfFinal){
-      const drawId = forcedSwapPartnerId != null ? forcedSwapPartnerId : pickRand(state.finalLegalTargets);
+      const drawId = forcedSwapPartnerId != null && computeFinalLegalTargets().includes(forcedSwapPartnerId) ? forcedSwapPartnerId : pickRand(computeFinalLegalTargets());
       const partner = state.players[drawId];
       sniper.heldHell = partner.heldHell;
       partner.heldHell = fOwnerId;
@@ -1471,18 +1481,17 @@ function finalizeGameAfterVerify(forcedSwapPartnerId = null){
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* ==========================================================================
-   EDGE-CASE SCENARIO PRESETS
-   ========================================================================== */
+
 const SCENARIOS = [
   { id:'fresh', cls:'', tag:'序章 · 完整流程', title:'1. 標準 11 人從頭試玩', desc:'建立 11 位玩家與 22 份預設禮物，從 MATCH 01 第 1 輪完整操作。' },
   { id:'m1_all_wrong', cls:'', tag:'第 6 & 8 條 · 防流標', title:'2. 天堂戰：全員猜錯防流標', desc:'M1 第 3 輪，10 位下注者全部猜錯 A/B，驗證價格最接近得標且 0 代幣發放。' },
-  { id:'m1_self_last', cls:'', tag:'第 9 條 · 結算防自拿', title:'3. 天堂結算：最後一人只剩自己好禮', desc:'11 輪結束後最後一位無好禮者在待領區只剩自己禮物，演練公開抽籤交換。' },
-  { id:'m2_blind_tie', cls:'hell', tag:'第 13 條 · 平手暗標', title:'4. 地獄戰：最高點數平手暗標', desc:'3 位玩家同時打出最大牌 [11]，進入代幣暗標，演練全數回收與同額猜拳。' },
-  { id:'m2_chain_rule18', cls:'hell', tag:'第 16–18 條 · 防火牆 + 暫時自拿', title:'5. 地獄戰：連鎖逼迫觸發暫時自拿', desc:'防火牆正好是舊禮原主人且無其他可傳對象，驗證第 18 條暫時自拿例外。' },
+  { id:'m1_self_last', cls:'', tag:'第 9 條 · 結算防自拿', title:'3. 天堂結算：最後一人只剩自己好禮', desc:'11 輪結束後最後一位無好禮者在待領區只剩自己禮物，演練最低代幣者交換，並列猜拳。' },
+  { id:'m2_blind_tie', cls:'hell', tag:'第 13 條 · 平手暗標', title:'4. 地獄戰：最高點數平手暗標', desc:'3 位玩家同時打出最大牌 [11]，進入代幣暗標，演練全數回收與同額撲克牌決鬥。' },
+  { id:'m2_chain_rule18', cls:'hell', tag:'第 16–18 條 · 防火牆', title:'5. 地獄戰：可跨越防火牆傳給無禮者', desc:'驗證原主禁傳、後方無禮者仍可接收，不能傳給防火牆之後的已持禮者。' },
   { id:'m2_rule20_multi', cls:'hell', tag:'第 20 條 · 多人自拿清算', title:'6. 第 10 輪結束：2 人暫時自拿清算', desc:'模擬第 10 輪結束時有 2 位玩家暫時自拿，驗證順時針循環交換清算。' },
-  { id:'final_rule26', cls:'final', tag:'第 26 條 · 終局防自拿', title:'7. 終局：無禮者自帶第 11 份壞禮', desc:'驗證禁止「接受命運」，且當無可勝對象或狙擊失敗時自動抽籤交換。' },
-  { id:'final_rule27', cls:'final', tag:'第 27 條 · 公開驗證抓包', title:'8. 終局：驗證檢出違規觸發重抽', desc:'模擬狙擊後在公開驗證抓到誤差，演練取消原結果並改為抽籤交換。' }
+  { id:'final_rule26', cls:'final', tag:'第 26 條 · 終局防自拿', title:'7. 終局：無禮者自帶第 11 份壞禮', desc:'驗證禁止「接受命運」，且當無可勝對象或狙擊失敗後停止／無法追加時公開抽籤交換。' },
+  { id:'final_retry', cls:'final', tag:'第 25 條 · 追加狙擊', title:'8. 終局：免費失敗 → 支付 5 枚', desc:'無禮者決戰牌 8；先狙擊 03（同為 8，失敗），再狙擊 01（2，成功）。' },
+  { id:'final_rule27', cls:'final', tag:'第 27 條 · 公開驗證抓包', title:'9. 終局：驗證檢出違規觸發重抽', desc:'模擬狙擊後在公開驗證抓到誤差，演練取消原結果並改為抽籤交換。' }
 ];
 
 function buildFinishedM1State(){
@@ -1490,7 +1499,7 @@ function buildFinishedM1State(){
   for(let i = 0; i < 11; i++){
     st.players[i].m1Presented = true;
     st.players[i].heldHeaven = (i + 1) % 11;
-    st.players[i].tokens = [2, 5, 3, 4, 1, 6, 3, 4, 2, 5, 3][i];
+    st.players[i].tokens = 6 + [2, 5, 3, 4, 1, 6, 3, 4, 2, 5, 3][i];
   }
   st.heavenPool = [];
   st.m1Round = 11;
@@ -1536,7 +1545,7 @@ function loadScenario(id){
     state.heavenPool = [10];
     state.m1SettleCurrent = 10;
     state.m1Phase = 'm1_settle';
-    addLog('載入情境', '已載入【天堂戰結算：最後一人只剩自己禮物】，演練第 9 條強制抽籤交換！', 'warn');
+    addLog('載入情境', '已載入【天堂戰結算：最後一人只剩自己禮物】，演練第 9 條最低代幣者強制交換！', 'warn');
   } else if(id === 'm2_blind_tie'){
     state = buildFinishedM1State();
     state.stage = 'm2';
@@ -1577,9 +1586,9 @@ function loadScenario(id){
     state.m2Cards = { 2:11, 0:10, 1:9, 3:8, 5:7, 6:6, 7:5, 8:4, 9:4, 10:4 };
     state.players[4].m2Presented = true;
     beginM2Chain(2);
-    addLog('載入情境', '已載入【第 18 條例外】：得標者 03 阿傑必須傳出 [01 主持人 的壞禮]，但第 2 順位防火牆恰好就是 01 主持人！', 'warn');
+    addLog('載入情境', '已載入防火牆情境：第 2 順位為原主人，不得傳回，但可越過防火牆傳給其他無禮者。', 'warn');
     $('scenarioDialog').close();
-    showToast('🧪 已載入情境：連鎖逼迫暫時自拿');
+    showToast('🧪 已載入防火牆情境');
     return;
   } else if(id === 'm2_rule20_multi'){
     state = buildFinishedM1State();
@@ -1596,7 +1605,7 @@ function loadScenario(id){
     const map = [1, 3, 2, 4, 5, 7, 6, 8, 9, 0, null];
     for(let i = 0; i < 11; i++) state.players[i].heldHell = map[i];
     addLog('載入情境', '已載入【第 20 條多人自拿清算】：03 阿傑與 07 凱文暫時自拿，演練順時針循環交換！', 'warn');
-  } else if(id === 'final_rule26' || id === 'final_rule27'){
+  } else if(id === 'final_rule26' || id === 'final_rule27' || id === 'final_retry'){
     state = buildFinishedM1State();
     const setPlayerDeck = (p, handCards) => {
       p.hand = [...handCards].sort((a,b) => a - b);
@@ -1623,7 +1632,10 @@ function loadScenario(id){
       state.players[10].heldHell = 0;
     }
     enterFinalMatch();
-    if(id === 'final_rule27'){
+    if(id === 'final_retry'){
+      state.players[state.finalSniper].tokens=11; state.finalStartTokens=11; revealFinalHint();
+      addLog('載入情境','先狙擊 03 阿傑（8），再支付 5 枚狙擊 01 主持人（2）。','final');
+    } else if(id === 'final_rule27'){
       revealFinalHint();
       state.finalInjectedBug = true;
       addLog('載入情境', '已載入【第 27 條驗證抓包測試】：已預設開啟模擬違規開關，發動狙擊後將示範取消重抽！', 'warn');
@@ -1641,16 +1653,14 @@ function loadScenario(id){
   if(sc) showToast('已載入：' + sc.title);
 }
 
-/* ==========================================================================
-   MONTE CARLO STRESS TESTER
-   ========================================================================== */
+
 function runStressSimulation(numGames){
   const stats = {
     games: numGames, invariantErrors: 0, errorSamples: [],
     m1AllWrongCount: 0, m1RpsCount: 0, m1Rule9ForcedSwap: 0,
     m2BlindBidCount: 0, m2BlindRpsCount: 0, m2ChainPasses: 0, m2MaxChainLen: 0,
     m2Rule18Exceptions: 0, m2Rule20Single: 0, m2Rule20Multi: 0,
-    finalSnipes: 0, finalSnipeWins: 0, finalRule26Triggers: 0, totalBurnedTokens: 0
+    finalSnipes: 0, finalSnipeWins: 0, finalExtraAttempts: 0, finalRule26Triggers: 0, totalBurnedTokens: 0
   };
 
   for(let g = 0; g < numGames; g++){
@@ -1693,7 +1703,7 @@ function runStressSimulation(numGames){
         st.heavenPool.push(w.heldHeaven);
         w.heldHeaven = sp.id;
       }
-      if(!allWrong) correct.forEach(p => { if(p.id !== winnerId) p.tokens += 1; });
+      if(!allWrong) correct.forEach(p => { p.tokens += 1; });
       const chk = runInvariantAudit(st);
       if(chk.errors.length){ stats.invariantErrors++; if(stats.errorSamples.length < 5) stats.errorSamples.push(`G${g+1} M1 R${r}: ${chk.errors[0]}`); }
     }
@@ -1711,13 +1721,14 @@ function runStressSimulation(numGames){
       } else {
         stats.m1Rule9ForcedSwap++;
         const own = st.heavenPool.pop();
-        const partner = pickRand(st.players.filter(x => x.heldHeaven !== null));
+        const partner = pickRand(rule9Partners(st));
         p.heldHeaven = partner.heldHeaven;
         partner.heldHeaven = own;
       }
     }
 
     st.stage = 'm2';
+    st.players.forEach(p=>p.tokens += 6);
     for(let r = 1; r <= 10; r++){
       st.m2Round = r;
       const sp = r === 1 ? pickRand(getM2Round1Eligible(st)) : pickRand(st.players.filter(p => !p.m2Presented));
@@ -1746,7 +1757,7 @@ function runStressSimulation(numGames){
           else if(b === maxB) btied.push(pid);
         });
         if(btied.length > 1) stats.m2BlindRpsCount++;
-        winnerId = pickRand(btied);
+        winnerId = btied.length > 1 ? drawDuel(btied)[0].id : btied[0];
       } else {
         winnerId = tied[0];
       }
@@ -1811,38 +1822,19 @@ function runStressSimulation(numGames){
     const yes = legal.filter(tid => sd[tid] < sd[st.finalSniper]).length;
     const selfFinal = (st.finalOwner === st.finalSniper);
 
-    if(selfFinal){
-      stats.finalRule26Triggers++;
-      if(yes > 0){
-        stats.finalSnipes++;
-        const tid = pickRand(legal);
-        if(sd[st.finalSniper] > sd[tid]){
-          stats.finalSnipeWins++;
-          st.players[st.finalSniper].heldHell = st.players[tid].heldHell;
-          st.players[tid].heldHell = st.finalOwner;
-        } else {
-          const draw = pickRand(legal);
-          st.players[st.finalSniper].heldHell = st.players[draw].heldHell;
-          st.players[draw].heldHell = st.finalOwner;
-        }
-      } else {
-        const draw = pickRand(legal);
-        st.players[st.finalSniper].heldHell = st.players[draw].heldHell;
-        st.players[draw].heldHell = st.finalOwner;
+    if(selfFinal) stats.finalRule26Triggers++;
+    const sniper=st.players[st.finalSniper];
+    let remaining=[...legal], win=null, attempts=0;
+    if((selfFinal&&yes>0)||(!selfFinal&&yes>0&&Math.random()<0.7)){
+      while(remaining.length && (!attempts||sniper.tokens>=5)){
+        if(attempts){sniper.tokens-=5;st.burnedTokens+=5;stats.totalBurnedTokens+=5;stats.finalExtraAttempts++;}
+        const tid=remaining.splice(randInt(0,remaining.length-1),1)[0];
+        attempts++; stats.finalSnipes++;
+        if(sd[sniper.id]>sd[tid]){win=tid;stats.finalSnipeWins++;break;}
       }
-    } else if(yes > 0 && Math.random() < 0.7){
-      stats.finalSnipes++;
-      const tid = pickRand(legal);
-      if(sd[st.finalSniper] > sd[tid]){
-        stats.finalSnipeWins++;
-        st.players[st.finalSniper].heldHell = st.players[tid].heldHell;
-        st.players[tid].heldHell = st.finalOwner;
-      } else {
-        st.players[st.finalSniper].heldHell = st.finalOwner;
-      }
-    } else {
-      st.players[st.finalSniper].heldHell = st.finalOwner;
     }
+    if(win!==null||selfFinal){const tid=win!==null?win:pickRand(legal);sniper.heldHell=st.players[tid].heldHell;st.players[tid].heldHell=st.finalOwner;}
+    else sniper.heldHell=st.finalOwner;
 
     st.stage = 'done';
     const finalChk = runInvariantAudit(st);
@@ -1851,9 +1843,7 @@ function runStressSimulation(numGames){
   return stats;
 }
 
-/* ==========================================================================
-   RENDERING ENGINE
-   ========================================================================== */
+
 function renderAll(){
   document.body.dataset.stage = state.stage === 'm2' ? 'hell' : state.stage;
   renderStepper();
@@ -1937,7 +1927,7 @@ function renderSidebar(){
   const { errors, warnings } = runInvariantAudit();
   $('sideAudit').innerHTML = `
     <div class="callout ${errors.length?'err':'ok'}">
-      <strong>${errors.length ? `發現 ${errors.length} 項異常` : '所有 V7.1 不變量驗證通過 ✓'}</strong>
+      <strong>${errors.length ? `發現 ${errors.length} 項異常` : '所有 V8.0 不變量驗證通過 ✓'}</strong>
       ${errors.length ? '<ul>' + errors.map(e => `<li>${e}</li>`).join('') + '</ul>' : '<div class="tiny" style="margin-top:4px">• 天堂 11 份好禮守恆且無人自拿<br>• 地獄 11 份壞禮守恆<br>• 每人 1–11 數字牌無遺漏或重複<br>• 所有代幣 ≥ 0</div>'}
     </div>
     ${warnings.length ? `<div class="callout warn"><strong>進行中例外追蹤</strong><ul>${warnings.map(w=>`<li>${w}</li>`).join('')}</ul></div>` : ''}
@@ -1969,12 +1959,16 @@ function renderCue(badge, title, desc){
 
 function renderMain(){
   const box = $('mainStage');
-  if(state.stage === 'setup') box.innerHTML = renderSetup();
+  const wasOpen=box.querySelector('.setup-details')?.open;
+  if(state.stage === 'setup') {box.innerHTML = renderSetup(); if(wasOpen) box.querySelector('.setup-details').open=true;}
   else if(state.stage === 'm1') box.innerHTML = renderMatch1();
   else if(state.stage === 'm2') box.innerHTML = renderMatch2();
   else if(state.stage === 'final') box.innerHTML = renderFinal();
   else box.innerHTML = renderDone();
   bindMainEvents();
+  const phase=state.stage+':'+(state.stage==='m1'?state.m1Round+':'+state.m1Phase:state.stage==='m2'?state.m2Round+':'+state.m2Phase:state.stage==='final'?state.finalPhase+':'+state.finalAttempts.length:'');
+  if(phase!==lastRenderedPhase && window.innerWidth<=700){window.scrollTo({top:0,behavior:'instant'});}
+  lastRenderedPhase=phase;
 }
 
 /* --- STAGE 0: SETUP --- */
@@ -1993,7 +1987,9 @@ function renderSetup(){
         '確認 11 位玩家名單與盲盒資料，完成後點擊下方「開始 MATCH 01」',
         '若想直接測試特殊規則（如防火牆、平手暗標、防自拿），可隨時點擊右上角「🧪 極端情境演練」一鍵跳轉。'
       )}
-      <div class="tbl-wrap">
+      <div class="setup-meta">11 人 · 22 份禮物 · 實體代幣建議 200 枚（理論最高 176） · 52 張撲克牌（不含鬼牌）</div>
+      <div class="tiny muted">工作人員單機模擬：盲測視角僅遮蔽部分資訊，並非多人獨立保密系統。</div>
+      <details class="setup-details"><summary>編輯玩家與禮物資料（選填）</summary><div class="tbl-wrap">
         <table>
           <thead>
             <tr>
@@ -2003,8 +1999,8 @@ function renderSetup(){
           <tbody>
             ${state.players.map((p, i) => `
               <tr>
-                <td style="white-space:nowrap"><img class="ava" src="${avaSrc(i)}" alt=""/><input id="set-name-${i}" value="${p.name}" style="width:108px"/></td>
-                <td><input id="set-hname-${i}" value="${p.heavenName}" style="width:142px"/></td>
+                <td style="white-space:nowrap"><img class="ava" src="${avaSrc(i)}" alt=""/><input id="set-name-${i}" value="${esc(p.name)}" style="width:108px"/></td>
+                <td><input id="set-hname-${i}" value="${esc(p.heavenName)}" style="width:142px"/></td>
                 <td>
                   <div class="ab-toggle">
                     <button class="${p.heavenLabel==='A'?'sel':''}" data-set-ab="${i}:A" type="button">A</button>
@@ -2014,12 +2010,12 @@ function renderSetup(){
                 <td>
                   <div class="price-wrap"><span>$</span><input id="set-hprice-${i}" type="number" min="100" max="9999" step="10" value="${p.heavenPrice}"/></div>
                 </td>
-                <td><input id="set-lname-${i}" value="${p.hellName}" style="width:155px"/></td>
+                <td><input id="set-lname-${i}" value="${esc(p.hellName)}" style="width:155px"/></td>
               </tr>`).join('')}
           </tbody>
         </table>
       </div>
-      <div class="sticky-action">
+      </details><div class="sticky-action">
         <div class="progress-meta">
           <span>✅ 已就緒 11 位玩家・22 份禮物</span>
         </div>
@@ -2164,7 +2160,7 @@ function renderMatch1(){
   if(state.m1Phase === 'assign_heaven'){
     const w = state.players[state.m1Winner];
     const wb = state.m1Bids[w.id];
-    const rewardedNames = state.m1AllWrong ? [] : state.m1CorrectBidders.filter(id => id !== w.id).map(id => state.players[id].name);
+    const rewardedNames = state.m1AllWrong ? [] : state.m1CorrectBidders.map(id => state.players[id].name);
     const caseA = w.heldHeaven === null;
     const poolOptions = [sp.id, ...state.heavenPool];
 
@@ -2180,11 +2176,11 @@ function renderMatch1(){
         ${renderCue(
           `步驟 3/3`,
           caseA ? `由得標者【${w.name}】選擇帶走本輪好禮或待領區好禮` : `【${w.name}】已持好禮，點擊確認執行「強制喜新厭舊」`,
-          `秘密答案：${sp.heavenLabel}（${sp.heavenName}・NT$ ${sp.heavenPrice}）｜${w.name} 猜 ${wb.choice} / $${wb.guess}（價差 $${Math.abs(wb.guess - sp.heavenPrice)}）。`
+          `秘密答案：${sp.heavenLabel}（${godMode?sp.heavenName+'・':''}NT$ ${sp.heavenPrice}）｜${w.name} 猜 ${wb.choice} / $${wb.guess}（價差 $${Math.abs(wb.guess - sp.heavenPrice)}）。`
         )}
         <div class="callout ${state.m1AllWrong?'warn':'ok'}">
           <strong>🪙 本輪代幣結算（第 8 條）：</strong>
-          ${state.m1AllWrong ? '全員猜錯觸發防流標，本輪不發放任何代幣。' : (rewardedNames.length ? `猜對未得標各 +1 枚：<b>${rewardedNames.join('、')}</b>（得標者 ${w.name} 獲 0 枚）` : '僅得標者猜對，本輪 0 枚發放。')}
+          ${state.m1AllWrong ? '全員猜錯觸發防流標，本輪不發放任何代幣。' : (rewardedNames.length ? `猜對者（含得標者）各 +1 枚：<b>${rewardedNames.join('、')}</b>` : '本輪無代幣發放。')}
         </div>
         ${caseA ? `
           <h3 style="margin-top:16px">情況 A：${w.name} 原無好禮，請點選要帶走的好禮</h3>
@@ -2244,13 +2240,13 @@ function renderMatch1(){
       </div>
       ${renderCue(
         onlySelfLeft ? '防自拿例外' : '待領區挑選',
-        onlySelfLeft ? `【${cur.name}】僅剩自己禮物，請抽籤與一位已持禮者強制交換` : `輪到【${cur.name}】（${cur.tokens} 幣）從待領區選 1 份好禮`,
-        onlySelfLeft ? '依第 9 條，不得自拿自己準備的禮物，須公開隨機抽籤與他人交換。' : '不得選擇自己準備的好禮；所有待領區清空後自動進入 MATCH 02。'
+        onlySelfLeft ? `【${cur.name}】僅剩自己禮物，與代幣最少的已持禮者強制交換` : `輪到【${cur.name}】（${cur.tokens} 幣）從待領區選 1 份好禮`,
+        onlySelfLeft ? '依第 9 條，不得自拿自己準備的禮物，須與代幣最少的持禮者交換，並列時公開猜拳。' : '不得選擇自己準備的好禮；所有待領區清空後自動進入 MATCH 02。'
       )}
       ${onlySelfLeft ? `
-        <div class="sim-strip"><button class="danger sm" id="btnRandRule9Swap" type="button">🎲 公開隨機抽籤並強制交換</button></div>
+        <div class="sim-strip"><button class="danger sm" id="btnRandRule9Swap" type="button">確認最低代幣者／模擬猜拳交換</button></div>
         <div class="choice-grid">
-          ${state.players.filter(p => p.heldHeaven !== null).map(p => `
+          ${rule9Partners().map(p => `
             <button class="choice-card" data-rule9-swap="${p.id}" type="button">
               <strong>與 ${p.name} 強制交換</strong>
               <div class="tiny muted">對方現持有：${state.players[p.heldHeaven].name} 的好禮</div>
@@ -2351,6 +2347,7 @@ function renderMatch2(){
                     <div class="tiny">${p.heldHell !== null ? `<span class="gift-chip hell">持：${state.players[p.heldHell].hellName.slice(0,6)}</span>` : '<span class="gift-chip heaven">無壞禮（防火牆候選）</span>'}</div>
                   </div>
                 </div>
+                <select class="mobile-hand" data-mobile-card="${p.id}" aria-label="${p.name} 選擇數字牌"><option value="">選牌</option>${p.hand.map(c=>`<option value="${c}" ${picked===c?'selected':''}>${c}</option>`).join('')}</select>
                 <div class="hand-pills">
                   ${p.hand.map(c => `<button class="hand-pill ${picked===c?'sel':''}" data-m2-card="${p.id}:${c}" type="button">${c}</button>`).join('')}
                 </div>
@@ -2400,23 +2397,10 @@ function renderMatch2(){
   }
 
   if(state.m2Phase === 'rps_m2_bid'){
-    return `
-      <div class="card">
-        <div class="card-head">
-          <div><span class="en" style="color:var(--red)">Match 02 · Round ${r} / 10</span><h2>暗標同額平手｜猜拳決定得標者</h2></div>
-          <span class="rule-tag">第 13 條｜同額暗標猜拳</span>
-        </div>
-        ${renderCue('暗標猜拳', '押出代幣已全數回收，請點選猜拳勝出的玩家取得本輪第 1 順位', '其餘玩家將依牌面與順時針順序排列。')}
-        <div class="sim-strip"><button class="gold sm" id="btnRandM2Rps" type="button">🎲 隨機決定猜拳勝者</button></div>
-        <div class="choice-grid">
-          ${state.m2TiedBlind.map(pid => `
-            <button class="choice-card" data-m2-rps="${pid}" type="button">
-              <strong>${state.players[pid].name}</strong>
-              <span class="tiny muted">剩餘代幣：${state.players[pid].tokens} 枚</span>
-              <span class="tiny" style="color:var(--red);font-weight:800">點選此人勝出 →</span>
-            </button>`).join('')}
-        </div>
-      </div>`;
+    return `<div class="card"><div class="card-head"><div><span class="en">MATCH 02 · ROUND ${r}/10</span><h2>同額暗標｜命運決鬥</h2></div><span class="rule-tag">第 13 條</span></div>
+    ${renderCue('公開抽牌','並列者各抽一張，不放回','A 最小、K 最大；同點數 ♠ ＞ ♥ ＞ ♦ ＞ ♣。每次決鬥重新洗牌。')}
+    <div class="choice-grid">${state.m2TiedBlind.map(pid=>`<div class="rank-node"><strong>${state.players[pid].name}</strong><div>剩 ${state.players[pid].tokens} 枚</div></div>`).join('')}</div>
+    <button class="gold lg" id="btnRandM2Rps">公開抽牌並決定得標者</button></div>`;
   }
 
   if(state.m2Phase === 'chain_pass'){
@@ -2438,9 +2422,10 @@ function renderMatch2(){
               `輪到 #${state.m2PasserRank + 1}【${passer.name}】傳出「${passingGiftOwner.hellName}」（原主：${passingGiftOwner.name}）`,
               chainInfo.isRule18Exception
                 ? `防火牆 #${chainInfo.firewallRank + 1} 恰好是原主人且無其他可傳對象！請點擊橘色卡片暫時傳回原主人（將於第 10 輪後清算）。`
-                : `請點擊下方「綠色發光卡片」指定傳遞對象（防火牆在 #${chainInfo.firewallRank + 1}【${state.players[order[chainInfo.firewallRank]].name}】，不可跨越）。`
+                : `請點擊下方「綠色卡片」指定傳遞對象（防火牆在 #${chainInfo.firewallRank + 1}【${state.players[order[chainInfo.firewallRank]].name}】；可越過它傳給其他無禮者，不可傳給其後已持禮者）。`
             )
         }
+        ${state.m2DuelDraws.length?`<div class="callout">命運決鬥：${state.m2DuelDraws.map(d=>state.players[d.id].name+' '+duelLabel(d.card)).join('、')}；${state.players[state.m2DuelDraws[0].id].name} 得標。</div>`:''}
         ${!state.m2ChainDone ? `
           <div class="sim-strip" style="justify-content:space-between">
             <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:.76rem">
@@ -2460,7 +2445,7 @@ function renderMatch2(){
             const isLegal = !state.m2ChainDone && chainInfo.legalRanks.includes(idx);
             const isInRange = !state.m2ChainDone && chainInfo.candidates.includes(idx);
             const isOwnerBan = isInRange && !isLegal && pid === state.m2PassingGift;
-            const isPastFW = !state.m2ChainDone && idx > chainInfo.firewallRank;
+            const isPastFW = !state.m2ChainDone && idx > chainInfo.firewallRank && p.heldHell !== null;
             const isBefore = !state.m2ChainDone && idx < state.m2PasserRank;
             const isExc = isLegal && chainInfo.isRule18Exception;
 
@@ -2570,83 +2555,23 @@ function renderFinal(){
   }
 
   if(state.finalPhase === 'decide'){
-    const legalSet = new Set(state.finalLegalTargets);
-    return `
-      <div class="card">
-        <div class="card-head">
-          <div><span class="en" style="color:var(--gold)">Final Match · Rules 23–26</span><h2>匿名提示揭曉與終局二選一</h2></div>
-          <span class="rule-tag">第 23–26 條｜狙擊抉擇</span>
-        </div>
-        ${renderCue('終局步驟 2/3', `由【${sniper.name}】決定「接受命運」或「狙擊一位合法目標」`, '若發動狙擊，點數嚴格大於對方即成功搶奪並將第 11 份塞給對方。')}
-        <div class="card dark" style="padding:16px;margin-bottom:14px">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:center">
-            <div>
-              <div class="en" style="color:var(--gold-hi)">無禮者決戰牌</div>
-              <div style="font-size:2.2rem;font-family:var(--en);font-weight:800;color:var(--gold-hi);line-height:1.1">[ ${sniperCard} ]</div>
-              <div class="tiny muted">${sniper.name}</div>
-            </div>
-            <div>
-              <div class="en" style="color:var(--gold-hi)">匿名投票 YES 人數</div>
-              <div style="font-size:2.2rem;font-family:var(--en);font-weight:800;color:#8cf0bd;line-height:1.1">${state.finalYesCount} <span style="font-size:1rem;color:#bfb9ab">/ ${state.finalLegalTargets.length} 位合法目標</span></div>
-              <div class="tiny muted">有 ${state.finalYesCount} 位合法目標決戰牌比你小</div>
-            </div>
-            <div>
-              <div class="en" style="color:var(--gold-hi)">第 11 份壞禮</div>
-              <div style="font-weight:800;font-size:1.05rem;margin-top:4px">「${owner.hellName}」</div>
-              <div class="tiny muted">原主人：${owner.name}</div>
-            </div>
-          </div>
-        </div>
-
-        ${selfFinal ? `
-          <div class="callout err">
-            <strong>⚠️ 觸發第 26 條終局防自拿：</strong>第 11 份壞禮是 ${sniper.name} 自己帶來的，<strong>禁止選擇「接受命運」</strong>！
-            ${state.finalYesCount > 0 ? '必須選擇一位合法目標發動狙擊（若失敗再公開抽籤交換）。' : '目前 YES = 0 無可勝目標，請直接執行公開抽籤強制交換。'}
-          </div>
-        ` : ''}
-
-        <div class="final-split">
-          <div class="option-panel">
-            <div class="option-head">
-              <div style="display:flex;align-items:center;gap:8px"><span class="option-badge">選擇 A</span><strong>接受命運（直接收下第 11 份壞禮）</strong></div>
-              ${selfFinal && state.finalYesCount === 0
-                ? `<button class="danger" id="btnRule26Draw" type="button">執行第 26 條：公開抽籤強制交換 →</button>`
-                : `<button class="ghost" id="btnFinalAccept" ${selfFinal?'disabled':''} type="button">確認接受命運 →</button>`}
-            </div>
-            <div class="tiny muted">${selfFinal ? '因自帶最後壞禮，此選項已鎖定禁用。' : `直接收下「${owner.hellName}」，不進行狙擊。`}</div>
-          </div>
-
-          <div class="option-panel snipe-panel">
-            <div class="option-head">
-              <div style="display:flex;align-items:center;gap:8px"><span class="option-badge" style="background:var(--gold);color:var(--ink)">選擇 B</span><strong>發動唯一一次狙擊（點擊下方合法目標）</strong></div>
-            </div>
-            <div class="choice-grid" style="margin-top:8px">
-              ${state.players.filter(p => p.id !== sniper.id).map(p => {
-                const isLegal = legalSet.has(p.id);
-                let banReason = '';
-                if(p.id === owner.id) banReason = '🚫 最後壞禮原主人';
-                else if(p.heldHell === sniper.id) banReason = '🚫 持有無禮者自帶壞禮';
-                const peek = godMode ? `<div class="tiny mono" style="color:#6d5422">上帝視角：[${state.finalShowdownCards[p.id]}] ${state.finalShowdownCards[p.id] < sniperCard ? '✓ 會贏' : '✗ 會輸'}</div>` : '';
-                return `
-                  <button class="choice-card ${isLegal?'snipe':'banned'}" data-snipe-target="${p.id}" ${isLegal?'':'disabled'} type="button">
-                    <div style="display:flex;align-items:center;gap:8px">
-                      <img src="${avaSrc(p.id)}" style="width:34px;height:34px" alt=""/>
-                      <div><strong>${p.name}</strong><div class="tiny muted">持：${state.players[p.heldHell].hellName}</div></div>
-                    </div>
-                    ${peek}
-                    ${isLegal ? '<span class="tiny" style="color:#8c6821;font-weight:800">🎯 鎖定並狙擊此人 →</span>' : `<span class="tiny" style="color:var(--red);font-weight:800">${banReason}</span>`}
-                  </button>`;
-              }).join('')}
-            </div>
-          </div>
-        </div>
-      </div>`;
+    const attempts=state.finalAttempts, remaining=remainingSnipeTargets(), cost=attempts.length?5:0;
+    const legal=state.finalLegalTargets, canSnipe=!(selfFinal&&state.finalYesCount===0)&&sniper.tokens>=cost;
+    return `<div class="card"><div class="card-head"><div><span class="en">FINAL MATCH · 23–26</span><h2>${attempts.length?'追加狙擊':'匿名提示與終局抉擇'}</h2></div><span class="rule-tag">V8.0</span></div>
+      ${renderCue('終局',sniper.name+' 的決戰選擇', '首次免費；失敗後每次先付 5 枚。嚴格大於才成功，平手算失敗。')}
+      <div class="final-metrics"><div><small>決戰牌</small><b>${sniperCard}</b></div><div><small>匿名 YES</small><b>${state.finalYesCount}/${legal.length}</b></div><div><small>可用代幣</small><b>${sniper.tokens}</b></div><div><small>未狙擊目標</small><b>${remaining.length}</b></div></div>
+      <div class="callout ${selfFinal?'warn':''}">最後壞禮：<strong>${owner.hellName}</strong> · ${owner.name}${selfFinal?'（自帶，禁止直接接受；YES > 0 必須免費狙擊一次）':''}</div>
+      ${attempts.length?`<div class="callout warn">${attempts.map((a,i)=>`#${i+1} ${state.players[a.target].name}：${a.sCard} 對 ${a.tCard} · ${a.success?'成功':'失敗'} · ${a.cost} 枚`).join('<br>')}</div>`:''}
+      <div class="btn-row">${attempts.length?`<button class="ghost lg" id="btnStopSnipe">停止追加，進入公開驗證</button>`:selfFinal?(state.finalYesCount===0?`<button class="danger lg" id="btnRule26Draw">YES = 0 · 公開抽籤交換</button>`:''):`<button class="ghost lg" id="btnFinalAccept">接受命運 · 不狙擊</button>`}</div>
+      ${canSnipe?`<h3>${cost?'支付 5 枚追加一次':'首次免費狙擊'}</h3><div class="choice-grid snipe-grid">${remaining.map(id=>{const p=state.players[id];return `<button class="choice-card snipe" data-snipe-target="${id}"><strong>${p.name}</strong><span class="tiny muted">持：${state.players[p.heldHell].hellName}</span>${godMode?`<span class="tiny">除錯牌 ${state.finalShowdownCards[id]} · ${sniperCard>state.finalShowdownCards[id]?'可勝':'不可勝'}</span>`:''}<span class="tiny">${cost?'支付 5 枚並狙擊':'免費狙擊'}</span></button>`}).join('')}</div>`:''}
+      <details class="excluded"><summary>不可狙擊名單與原因</summary>${state.players.filter(p=>p.id!==sniper.id&&!remaining.includes(p.id)).map(p=>`<div>${p.name} · ${attempts.some(a=>a.target===p.id)?'已狙擊':p.id===owner.id?'最後壞禮原主人':'持有無禮者自帶壞禮'}</div>`).join('')}</details></div>`;
   }
 
   // verify
   const target = state.finalSnipeTarget != null ? state.players[state.finalSnipeTarget] : null;
-  const needForcedDraw = (state.finalInjectedBug && !(state.finalAction === 'accept' && !selfFinal))
-    || (!state.finalInjectedBug && selfFinal && (state.finalAction === 'rule26_draw' || (state.finalAction === 'snipe' && !state.finalSnipeSuccess)));
+  const verifyErrors=finalVerification();
+  const needForcedDraw = (verifyErrors.length && !(state.finalAction === 'accept' && !selfFinal))
+    || (!verifyErrors.length && selfFinal && (state.finalAction === 'rule26_draw' || (state.finalAction === 'snipe' && !state.finalSnipeSuccess)));
 
   return `
     <div class="card">
@@ -2665,6 +2590,7 @@ function renderFinal(){
         ${state.finalInjectedBug ? '<br/><strong>🚨 QA 模擬狀態：已注入手牌／投票誤差，將觸發第 27 條重抽流程！</strong>' : ''}
       </div>
 
+      <div class="callout ${verifyErrors.length?'err':'ok'}">${verifyErrors.length?verifyErrors.join('；'):'牌組、決戰牌、YES 總數、狙擊目標及支付紀錄核對通過'}<br>${state.finalAttempts.map((a,i)=>`#${i+1} ${state.players[a.target].name}：${a.sCard} vs ${a.tCard}，${a.success?'成功':'失敗'}（${a.cost} 枚）`).join('<br>')}</div>
       <div class="sim-strip">
         <span class="sim-label">QA 演練開關</span>
         <button class="outline-red sm" id="btnToggleR27Bug" type="button">
@@ -2674,7 +2600,7 @@ function renderFinal(){
 
       <div class="tbl-wrap" style="margin:10px 0 14px">
         <table>
-          <thead><tr><th>玩家</th><th>剩餘手牌</th><th>決戰牌</th><th>1–11 完整度</th><th>匿名投票核對</th></tr></thead>
+          <thead><tr><th>玩家</th><th>剩餘手牌</th><th>決戰牌</th><th>棄牌</th><th>1–11 完整度</th><th>匿名投票核對</th></tr></thead>
           <tbody>
             ${state.players.map(p => {
               const allC = [...p.hand, ...p.discard.map(d => d.card)].sort((a,b)=>a-b);
@@ -2686,7 +2612,7 @@ function renderFinal(){
                 <tr>
                   <td><img class="ava" src="${avaSrc(p.id)}" alt=""/>${p.name}</td>
                   <td class="mono">[${p.hand.join(', ')}]</td>
-                  <td><strong>${sd}</strong></td>
+                  <td><strong>${sd}</strong></td><td class="mono">${p.discard.map(d=>d.card).join(',')}</td>
                   <td style="color:${fullOk?'var(--ok)':'var(--err)'};font-weight:700">${fullOk ? '✓ 完整' : '✗ 異常'}</td>
                   <td>${voteTxt}</td>
                 </tr>`;
@@ -2696,7 +2622,7 @@ function renderFinal(){
       </div>
 
       <div class="sticky-action">
-        <span class="tiny muted">${needForcedDraw ? `將依第 ${state.finalInjectedBug ? '27' : '26'} 條執行公開隨機抽籤交換` : '核對無誤即可進入終章'}</span>
+        <span class="tiny muted">${needForcedDraw ? `將依第 ${verifyErrors.length ? '27' : '26'} 條執行公開隨機抽籤交換` : '核對無誤即可進入終章'}</span>
         ${needForcedDraw
           ? `<button class="danger lg" id="btnFinalRandDraw" type="button">🎲 公開隨機抽籤並完成遊戲 →</button>`
           : `<button class="primary lg" id="btnConfirmFinal" type="button">全員確認無誤，進入終章揭曉 →</button>`}
@@ -2714,7 +2640,7 @@ function renderDone(){
           <span class="en" style="color:var(--gold-hi)">Epilogue · Merry Christmas</span>
           <h2 style="color:var(--gold-hi)">終章｜全員拆封天堂好禮・試玩驗證總表</h2>
         </div>
-        <span class="badge-staff">${errors.length === 0 ? 'V7.1 全數零異常 ✓' : '有異常請檢查'}</span>
+        <span class="badge-staff">${errors.length === 0 ? 'V8.0 全數零異常 ✓' : '有異常請檢查'}</span>
       </div>
       <p style="margin-bottom:14px">${state.finalSummary}</p>
       <div class="btn-row">
@@ -2746,11 +2672,10 @@ function renderDone(){
     </div>`;
 }
 
-/* ==========================================================================
-   DOM EVENT BINDINGS
-   ========================================================================== */
+
 function bindMainEvents(){
   if($('btnRandomSetup')) $('btnRandomSetup').onclick = () => { state = createFreshState(); renderAll(); showToast('🎲 已重新隨機價格與 A/B 標記'); };
+  if(state.stage==='setup') state.players.forEach((p,i)=>{[['name','name'],['hname','heavenName'],['lname','hellName'],['hprice','heavenPrice']].forEach(([key,field])=>{const el=$('set-'+key+'-'+i);if(el)el.oninput=()=>{p[field]=field==='heavenPrice'?Math.max(100,Number(el.value)||100):el.value;};});});
   document.querySelectorAll('[data-set-ab]').forEach(b => {
     b.onclick = () => {
       const [idx, ch] = b.dataset.setAb.split(':');
@@ -2800,7 +2725,7 @@ function bindMainEvents(){
   if($('btnRandSettleRps')) $('btnRandSettleRps').onclick = () => pickM1SettleRps(pickRand(state.m1SettleTied));
   document.querySelectorAll('[data-settle-rps]').forEach(b => b.onclick = () => pickM1SettleRps(Number(b.dataset.settleRps)));
   document.querySelectorAll('[data-settle-pick]').forEach(b => b.onclick = () => confirmM1SettlePick(Number(b.dataset.settlePick)));
-  if($('btnRandRule9Swap')) $('btnRandRule9Swap').onclick = () => confirmM1SettleForcedSwap(pickRand(state.players.filter(p => p.heldHeaven !== null)).id);
+  if($('btnRandRule9Swap')) $('btnRandRule9Swap').onclick = () => confirmM1SettleForcedSwap(pickRand(rule9Partners()).id);
   document.querySelectorAll('[data-rule9-swap]').forEach(b => b.onclick = () => confirmM1SettleForcedSwap(Number(b.dataset.rule9Swap)));
 
   if($('btnRandM2Speaker')) $('btnRandM2Speaker').onclick = () => {
@@ -2818,6 +2743,7 @@ function bindMainEvents(){
       renderMain();
     };
   });
+  document.querySelectorAll('[data-mobile-card]').forEach(el=>el.onchange=()=>{const id=Number(el.dataset.mobileCard);if(el.value==='')delete state.m2Cards[id];else state.m2Cards[id]=Number(el.value);renderMain();});
   if($('btnRevealM2')) $('btnRevealM2').onclick = revealM2Cards;
 
   if($('btnAutoBlindRand')) $('btnAutoBlindRand').onclick = () => autoFillBlindBids(false);
@@ -2826,7 +2752,7 @@ function bindMainEvents(){
     inp.oninput = () => { state.m2BlindBids[Number(inp.dataset.blindBid)] = parseInt(inp.value, 10) || 0; };
   });
   if($('btnResolveBlind')) $('btnResolveBlind').onclick = resolveBlindBids;
-  if($('btnRandM2Rps')) $('btnRandM2Rps').onclick = () => resolveM2BidRps(pickRand(state.m2TiedBlind));
+  if($('btnRandM2Rps')) $('btnRandM2Rps').onclick = () => resolveM2BidRps();
   document.querySelectorAll('[data-m2-rps]').forEach(b => b.onclick = () => resolveM2BidRps(Number(b.dataset.m2Rps)));
 
   if($('btnAutoChainStep')) $('btnAutoChainStep').onclick = () => {
@@ -2847,6 +2773,7 @@ function bindMainEvents(){
   if($('btnRule20Cyclic')) $('btnRule20Cyclic').onclick = resolveRule20CyclicSwap;
 
   if($('btnRevealHint')) $('btnRevealHint').onclick = revealFinalHint;
+  if($('btnStopSnipe')) $('btnStopSnipe').onclick = stopFinalSnipe;
   if($('btnFinalAccept')) $('btnFinalAccept').onclick = executeFinalAccept;
   if($('btnRule26Draw')) $('btnRule26Draw').onclick = executeRule26DirectDraw;
   document.querySelectorAll('[data-snipe-target]').forEach(b => b.onclick = () => executeFinalSnipe(Number(b.dataset.snipeTarget)));
@@ -2862,7 +2789,7 @@ function exportPlaytestReport(){
   const { errors } = runInvariantAudit();
   const lines = [
     '====================================================',
-    'THE GIFT PLAN · 內部工作人員試玩演練報告 (V7.1 規則)',
+    'THE GIFT PLAN · 內部工作人員試玩演練報告 (V8.0 規則)',
     '產出時間：' + new Date().toLocaleString(),
     '目前階段：' + state.stage,
     '防呆稽核：' + (errors.length ? `${errors.length} 項異常` : '0 項異常（全數通過）'),
@@ -2883,7 +2810,7 @@ function exportPlaytestReport(){
   const u = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = u;
-  a.download = 'THE_GIFT_PLAN_V7_1_Playtest_Report.txt';
+  a.download = 'THE_GIFT_PLAN_V8_0_Playtest_Report.txt';
   document.body.append(a);
   a.click();
   a.remove();
@@ -2891,9 +2818,7 @@ function exportPlaytestReport(){
   showToast('📄 已匯出試玩報告');
 }
 
-/* ==========================================================================
-   GLOBAL TOOLBAR & MODALS
-   ========================================================================== */
+
 $('btnGodMode').onclick = () => {
   godMode = !godMode;
   $('btnGodMode').classList.toggle('active-mode', godMode);
@@ -2936,7 +2861,7 @@ function showStressResults(n){
   const ms = Math.round(performance.now() - t0);
   $('stressOutput').innerHTML = `
     <div class="callout ${s.invariantErrors === 0 ? 'ok' : 'err'}">
-      <strong>${s.invariantErrors === 0 ? `✅ ${s.games} 局完整對局全數通過！0 次死鎖、0 次違反 V7.1 規則` : `❌ 發現 ${s.invariantErrors} 次異常`}</strong>（耗時 ${ms} ms）
+      <strong>${s.invariantErrors === 0 ? `✅ ${s.games} 局完整對局全數通過！0 次不變量異常` : `❌ 發現 ${s.invariantErrors} 次異常`}</strong>（耗時 ${ms} ms）
       ${s.errorSamples.length ? '<ul>' + s.errorSamples.map(x=>`<li>${x}</li>`).join('') + '</ul>' : ''}
     </div>
     <div class="stat-grid">
@@ -2946,7 +2871,8 @@ function showStressResults(n){
       <div class="stat-box hell"><strong>${s.m2MaxChainLen}</strong><span>單輪最長連鎖傳遞步數</span></div>
       <div class="stat-box hell"><strong>${s.m2Rule18Exceptions}</strong><span>第 18 條逼迫暫時自拿次數</span></div>
       <div class="stat-box hell"><strong>${s.m2Rule20Single + s.m2Rule20Multi}</strong><span>第 20 條清算（單${s.m2Rule20Single}／多${s.m2Rule20Multi}）</span></div>
-      <div class="stat-box"><strong>${s.finalSnipes ? Math.round(s.finalSnipeWins*100/s.finalSnipes) : 0}%</strong><span>終局狙擊勝率（${s.finalSnipeWins}/${s.finalSnipes}）</span></div>
+      <div class="stat-box"><strong>${s.finalSnipes ? Math.round(s.finalSnipeWins*100/s.finalSnipes) : 0}%</strong><span>單次狙擊成功率（${s.finalSnipeWins}/${s.finalSnipes}）</span></div>
+      <div class="stat-box"><strong>${s.finalExtraAttempts}</strong><span>付費追加狙擊次數</span></div>
       <div class="stat-box"><strong>${s.finalRule26Triggers}</strong><span>第 26 條無禮者自帶最後壞禮</span></div>
     </div>
     <p class="tiny muted">平手暗標平均每局約 ${(s.m2BlindBidCount/s.games).toFixed(1)} 次、終局防自拿出現機率約 ${(s.finalRule26Triggers*100/s.games).toFixed(1)}%。</p>
@@ -2958,6 +2884,23 @@ $('runStress500').onclick = () => showStressResults(500);
 $('closeStressDlg').onclick = () => $('stressDialog').close();
 $('stressDialog').addEventListener('click', e => { if(e.target === $('stressDialog')) $('stressDialog').close(); });
 
+function mobileView(view,tab='players'){
+  document.querySelector('.workspace').dataset.view=view;
+  if(view==='side') switchSideTab(tab);
+  ['navPlay','navPlayers','navAudit'].forEach(id=>$(id).classList.toggle('active',id===(view==='play'?'navPlay':tab==='audit'?'navAudit':'navPlayers')));
+  window.scrollTo(0,0);
+}
+$('navPlay').onclick=()=>mobileView('play');
+$('navPlayers').onclick=()=>mobileView('side','players');
+$('navAudit').onclick=()=>mobileView('side','audit');
+$('auditStatus').onclick=()=>mobileView('side','audit');
+$('navTools').onclick=()=>{
+  const tools=[['btnUndo','復原上一步'],['btnGodMode',godMode?'切換盲測視角':'切換上帝視角'],['btnScenarios','情境演練'],['btnStress','壓力測試'],['btnExportLog','匯出報告'],['btnResetAll','重新開局']];
+  $('mobileTools').innerHTML=tools.map(([id,label])=>`<button class="ghost" data-tool="${id}" ${$(id).disabled?'disabled':''}>${label}</button>`).join('');
+  $('mobileTools').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('toolsDialog').close();$(b.dataset.tool).click();mobileView('play');});
+  $('toolsDialog').showModal();
+};
+$('closeTools').onclick=()=>$('toolsDialog').close();
 // Init
 state = createFreshState();
 renderAll();
